@@ -269,6 +269,9 @@ dialog.qdlg::backdrop{background:rgba(4,19,10,.6);backdrop-filter:blur(3px)}
 .hero h1 span,.ph .n{color:var(--red-t)}
 .prob .qs b,.tab3[aria-selected=true] small{color:var(--red-on-dark)}
 .shot.tall{width:min(100%,270px)}
+.phones{grid-template-columns:repeat(4,minmax(0,220px));justify-content:space-between}
+.phones .ph-frame{width:min(100%,220px)}
+@media(max-width:860px){.phones{grid-template-columns:repeat(2,minmax(0,200px));justify-content:space-around}}
 </style>
 </head>
 <body>
