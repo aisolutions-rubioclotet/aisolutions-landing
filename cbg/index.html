@@ -242,7 +242,8 @@ dialog.qdlg::backdrop{background:rgba(4,19,10,.6);backdrop-filter:blur(3px)}
 .year b{display:block;font-size:22px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .year span{font-size:13px;color:var(--mute)}
 .year div:last-child span{color:rgba(255,255,255,.7)}
-.bill{margin-top:22px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.bill-t{font-size:20px;margin-top:26px}
+.bill{margin-top:12px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .bill div{border-left:4px solid var(--lime);padding:4px 0 4px 14px;font-size:15px}
 .bill b{display:block;font-size:16px}
 .q-foot{margin-top:22px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
@@ -426,6 +427,7 @@ dialog.qdlg::backdrop{background:rgba(4,19,10,.6);backdrop-filter:blur(3px)}
    <div><span>Total primer año + IVA</span><b id="y-tot">0 €</b></div>
   </div>
 
+  <h3 class="bill-t">Qué pagas en cada momento</h3>
   <div class="bill">
    <div><b>Al firmar, al inicio del año</b>Onboarding y licencia Always-On (anual, o el primer mes si es mensual).</div>
    <div><b>Cada mes, si eliges mensual</b>Licencia sin permanencia: puedes darla de baja cuando quieras.</div>
