@@ -4,8 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>SAPORITA · Propuesta AI Solutions</title>
-<meta property="og:image" content="img/thumb.jpg">
+<title>RUBIOCLOTET · AI Solutions</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
@@ -182,17 +181,29 @@ footer img{height:44px;width:auto}
 @media(max-width:860px){.talk{display:none}.burger{display:flex}.rc-head,.rc-proj{grid-template-columns:minmax(0,1fr)}.rc-cols{grid-template-columns:minmax(0,1fr)}nav .links{display:none}nav .in{justify-content:space-between}.hero,.rc .top,.prob .wrap,.ph,.pane-top,.closing .wrap{grid-template-columns:minmax(0,1fr)}.phones{grid-template-columns:repeat(2,minmax(0,1fr))}.ph:nth-child(even) .txt{order:0}.grid3,.projects{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.tabs3{grid-template-columns:minmax(0,1fr)}.tab3{padding:12px 16px}body{font-size:16px}.grid3,.grid2,.grid4,.projects,.ben,.steps{grid-template-columns:minmax(0,1fr)}.phone{width:32%}.projects img{max-height:300px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.proj-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.pcard{margin:0;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:20px 18px 18px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.pcard .shotlink{display:block;border-radius:22px;transition:transform .2s}
+.pcard a.shotlink:hover{transform:translateY(-4px)}
+.pcard img{max-height:270px;width:auto}
+.pcard figcaption{font-weight:900;font-size:15px;text-transform:uppercase;letter-spacing:.04em}
+.pcard .btn{font-size:14px;padding:11px 16px;justify-content:center}
+.pcard .btn[aria-disabled=true]{background:none;color:var(--mute);box-shadow:inset 0 0 0 2px var(--line);cursor:default}
+.soon{font-size:13px;color:var(--mute);margin-top:-4px}
+.back{font-size:15px;font-weight:700;text-decoration:none;color:var(--mute);white-space:nowrap}
+.back:hover{color:var(--ink)}
+@media(max-width:860px){.proj-cards{grid-template-columns:repeat(3,minmax(0,1fr))}.pcard img{max-height:220px}}
+@media(max-width:560px){.proj-cards{grid-template-columns:minmax(0,1fr)}.pcard img{max-height:300px}}
 </style>
 </head>
 <body>
 <nav><div class="in">
-  <img class="logo logo-light" src="img/rc_black.png" alt="RUBIOCLOTET AI Solutions">
-  <img class="logo logo-dark" src="img/rc_white.png" alt="RUBIOCLOTET AI Solutions">
-  <div class="links"><a href="#ai">AI Solutions</a><a href="#propuesta">Propuesta</a><a href="#reto">El reto</a><a href="#solucion">La solución</a><a href="#valor">Qué aporta</a><a href="#marcha">Puesta en marcha</a></div>
+  <a href="/" aria-label="Inicio"><img class="logo logo-light" src="img/rc_black.png" alt="RUBIOCLOTET AI Solutions"><img class="logo logo-dark" src="img/rc_white.png" alt="RUBIOCLOTET AI Solutions"></a>
+  <div class="links"><a href="#ai">Quiénes somos</a><a href="#divisiones">Divisiones</a><a href="#departamentos">Soluciones por departamento</a><a href="#proyectos">Proyectos</a></div>
   <a class="btn talk" href="#contacto">Hablemos</a>
   <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button>
 </div>
-<div class="mnav" id="mnav" hidden><a href="#ai">AI Solutions</a><a href="#propuesta">Propuesta</a><a href="#reto">El reto</a><a href="#solucion">La solución</a><a href="#valor">Qué aporta</a><a href="#marcha">Puesta en marcha</a><a href="#contacto">Contacto</a></div>
+<div class="mnav" id="mnav" hidden><a href="#ai">Quiénes somos</a><a href="#divisiones">Divisiones</a><a href="#departamentos">Soluciones por departamento</a><a href="#proyectos">Proyectos</a><a href="#contacto">Contacto</a></div>
 </nav>
 
 <section class="band rc rc-top" id="ai"><div class="in">
@@ -205,18 +216,19 @@ footer img{height:44px;width:auto}
     <div class="rc-intro">
       <p>La inteligencia artificial abre un escenario nuevo: desarrollar herramientas a medida es cada vez más ágil, accesible y eficiente. Hoy podemos resolver necesidades que hasta hace poco exigían inversiones y desarrollos mucho más costosos.</p>
       <p>AI Solutions nace del conocimiento y el criterio que hemos ganado durante años trabajando junto a grandes empresas. Combinamos estrategia, creatividad y tecnología para convertir necesidades reales en soluciones que facilitan el día a día y hacen crecer el negocio.</p>
-      <a class="btn lime" href="#propuesta">Ver solución para CBG</a>
+      <a class="btn lime" href="#proyectos">Ver soluciones</a>
     </div>
   </div>
 
   <div class="rc-cols">
-    <div class="col">
-      <h3 class="ct">Una agencia, dos divisiones</h3>
+    <div class="col" id="divisiones">
+      <h3 class="ct">Las tres divisiones de RUBIOCLOTET</h3>
       <div class="li"><b>Marketing &amp; Communication</b>Estrategia creativa, branding, marketing, comunicación, comunidades, eventos y experiencias. Hacemos crecer las marcas.</div>
+      <div class="li"><b>Eventos &amp; Activaciones de marca</b>Eventos corporativos, activaciones de marca, acciones especiales, producción de eventos, events branding, booking &amp; transfers.</div>
       <div class="li"><b>AI Solutions</b>Consultoría en IA, asistentes inteligentes, automatización, optimización de procesos y herramientas a medida. Hacemos que las empresas funcionen mejor.</div>
       <div class="motto">No cambiamos nuestra esencia. Ampliamos nuestra capacidad de resolver.</div>
     </div>
-    <div class="col">
+    <div class="col" id="departamentos">
       <h3 class="ct">Soluciones por departamento</h3>
       <p class="cn">Ordenamos la oferta según las necesidades de la empresa, no según las herramientas.</p>
       <div class="li"><b>Recursos humanos</b>Onboarding, asistentes internos, formación y conocimiento corporativo.</div>
@@ -236,108 +248,39 @@ footer img{height:44px;width:auto}
     </div>
   </div>
 
-  <div class="rc-proj">
+  <div class="rc-proj" id="proyectos">
     <div>
       <h3 class="ct">Proyectos y demostraciones</h3>
       <p class="cn">Herramientas a medida ya en marcha.</p>
       <p class="quote">No vendemos inteligencia artificial. Vendemos la capacidad de resolver problemas que hasta ahora no se podían resolver.</p>
     </div>
-    <div class="projects">
-      <figure><img src="img/proj_6.png" alt="Web privada de un evento" width="470" height="924"><figcaption>Osona Events</figcaption></figure>
-      <figure><img src="img/proj_8.png" alt="Espacio del comercial de la app de eventos" width="470" height="924"><figcaption>SAPORITA</figcaption></figure>
-      <figure><img src="img/proj_10.png" alt="Panel de retorno de ferias" width="470" height="924"><figcaption>Captur.AI</figcaption></figure>
+    <div class="proj-cards">
+      <figure class="pcard">
+        <span class="shotlink"><img src="img/proj_6.png" alt="Web privada de Osona Events" width="470" height="924"></span>
+        <figcaption>Osona Events</figcaption>
+        <span class="btn" aria-disabled="true">Ver la solución: Osona Events</span>
+        <span class="soon">Próximamente</span>
+      </figure>
+      <figure class="pcard">
+        <a class="shotlink" href="/cbg/" aria-label="Ver la solución SAPORITA"><img src="img/proj_8.png" alt="App de SAPORITA: espacio del comercial" width="470" height="924"></a>
+        <figcaption>SAPORITA</figcaption>
+        <a class="btn lime" href="/cbg/">Ver la solución: SAPORITA</a>
+        <span class="soon">Acceso con código</span>
+      </figure>
+      <figure class="pcard">
+        <span class="shotlink"><img src="img/proj_10.png" alt="Panel de Captur.AI con el retorno de ferias" width="470" height="924"></span>
+        <figcaption>Captur.AI</figcaption>
+        <span class="btn" aria-disabled="true">Ver la solución: Captur.AI</span>
+        <span class="soon">Próximamente</span>
+      </figure>
     </div>
-  </div>
-</div></section>
-
-<header class="band" id="propuesta"><div class="in hero">
-  <div>
-    <p class="kick">Propuesta 2027 · RUBIOCLOTET AI Solutions</p>
-    <h1>Una solución a medida <span>para SAPORITA de CBG</span></h1>
-    <p class="lead">Una app de control que convierte un evento presencial en datos: quién viene, qué le interesa a cada asistente y qué se vende, en directo y con un informe final que se puede presentar.</p>
-    <div class="cta"><a class="btn lime" href="#solucion">Ver la app en funcionamiento</a></div>
-    <p class="origin"><b>Por qué la proponemos.</b> Asistimos al último SAPORITA en Madrid y detectamos una oportunidad clara: dar al evento una herramienta que conecte la convocatoria, la planificación, lo que pasa en sala y los resultados. Con lo que vimos construimos un prototipo funcional.</p>
-  </div>
-  <div class="stage">
-    <div class="browser"><div class="bar"><i></i><i></i><i></i></div><img src="img/hero_dash.jpg" alt="Panel de dirección con indicadores del evento en directo" width="1400" height="860"></div>
-    <div class="phone"><img src="img/hero_phone.jpg" alt="Área del asistente en el móvil con sus puntos y premios" width="560" height="1211"></div>
-    <span class="tagdemo">Prototipo real · datos de demostración</span>
-  </div>
-</div></header>
-
-<section class="band prob" id="reto"><div class="in wrap">
-  <div>
-    <p class="kick" style="color:var(--lime)">El reto</p>
-    <p class="qs">¿Quién vino? ¿Qué le interesó? ¿Qué se vendió?<b>Hasta hoy, un evento presencial es una caja negra.</b></p>
-  </div>
-  <div class="pains">
-    <div class="pain"><h3>La convocatoria se dispersa</h3><p>Invitaciones por WhatsApp, email y llamadas, en listas de cada comercial. Nadie ve el total hasta el último día.</p></div>
-    <div class="pain"><h3>La visita no se prepara</h3><p>El asistente llega sin saber a quién visitar ni en qué orden, y los proveedores con más afinidad se le escapan.</p></div>
-    <div class="pain"><h3>Lo que pasa en sala no se registra</h3><p>Interés, conversaciones y comentarios se quedan en la memoria de cada uno.</p></div>
-    <div class="pain"><h3>El resultado llega tarde y sin datos</h3><p>El informe se hace días después, a mano, y es difícil saber si el evento ha valido lo que ha costado.</p></div>
-  </div>
-</div></section>
-
-<section class="band" id="solucion"><div class="in">
-  <p class="kick">La solución</p>
-  <h2>Tres perfiles, tres soluciones, una herramienta.</h2>
-  <p class="lead" style="margin-top:16px">Dirección configura el evento, el equipo comercial lo trabaja y el asistente lo vive desde su móvil. Cada perfil tiene su propia solución y todas comparten el mismo dato, de la convocatoria al informe final.</p>
-  <div class="tabs3" role="tablist">
-    <button class="tab3" role="tab" id="t-com" aria-controls="p-com" aria-selected="true"><span>Comercial</span><small>Convoca, planifica, acompaña y reporta</small></button>
-    <button class="tab3" role="tab" id="t-cli" aria-controls="p-cli" aria-selected="false"><span>Cliente</span><small>Vive el evento desde su móvil</small></button>
-    <button class="tab3" role="tab" id="t-adm" aria-controls="p-adm" aria-selected="false"><span>Administrador</span><small>Crea el evento y lee los resultados</small></button>
-  </div>
-  <div class="pane" id="p-com" role="tabpanel" aria-labelledby="t-com">
-    <div class="pane-top"><video controls preload="metadata" playsinline poster="img/poster_CBG.jpg" src="videos/SAPORITA_video_CBG.mp4"></video>
-    <div><h3>Solución para el equipo comercial</h3><p class="role">Su espacio privado para convocar, preparar y cerrar.</p><ul><li><b>Convoca</b>Invita a su cartera y controla cada respuesta.</li><li><b>Planifica</b>Prepara la ruta de cada cliente según sus intereses.</li><li><b>Acompaña</b>Registra llegadas y valoraciones durante el evento.</li><li><b>Reporta</b>Anota cierres e importes y envía su informe en 48 h.</li></ul></div></div>
-    <div class="phases">
-    <div class="ph"><div class="txt"><p class="n">Fase 1 · Convocatoria</p><h3>Sabes en todo momento quién viene.</h3><p>Cada comercial invita a su cartera y sigue cada respuesta. Los objetivos se calculan solos.</p><ul><li>Invitación por WhatsApp, email o Instagram con plantillas listas</li><li>Estado de cada contacto en vivo: pendiente, contactado, confirmado</li><li>Importación de la base de contactos desde Excel o CSV</li><li>Kit visual de la campaña para compartir en redes</li></ul></div><img class="shot" src="img/f1_convocar.jpg" alt="Lista de contactos con su estado de convocatoria" width="1200" height="818"></div>
-    <div class="ph"><div class="txt"><p class="n">Fase 2 · Planificación</p><h3>Una ruta a medida para cada asistente.</h3><p>Se anotan sus intereses y la app propone una ruta por afinidad, que el comercial puede reordenar.</p><ul><li>Plano del evento con orden de visita y prioridad de cada stand</li><li>La ruta y el acceso personal se envían con un clic</li><li>Encuesta previa para afinar intereses</li></ul></div><img class="shot tall" src="img/f2_ruta.jpg" alt="Ruta de un asistente dibujada en el plano del evento" width="900" height="1155"></div>
-    <div class="ph"><div class="txt"><p class="n">Fase 3 · En directo</p><h3>Lo que pasa en la sala, al momento.</h3><p>Llegadas, valoraciones y comentarios entran en tiempo real y dirección los ve en un único panel.</p><ul><li>Registro de llegadas, también de asistentes sin invitación</li><li>Valoración de 1 a 10 por proveedor, con comentario</li><li>Puntos y premios que animan a completar la ruta</li></ul></div><img class="shot" src="img/f3_directo.jpg" alt="Indicadores del evento en directo y embudo comercial" width="1200" height="584"></div>
-    <div class="ph"><div class="txt"><p class="n">Fase 4 · Resultados</p><h3>Una valoración final que se puede presentar.</h3><p>Al cerrar, cada comercial registra pedidos y contratos y envía su informe a dirección en 48 horas.</p><ul><li>Mapa de calor del interés por proveedor</li><li>Embudo de invitados a asistentes y a cierres, con importe</li><li>Informe visual listo para compartir</li></ul></div><img class="shot" src="img/f4_resultados.jpg" alt="Informe para dirección con invitados, asistentes, cierres e importe" width="1200" height="818"></div>
-  </div>
-  </div>
-  <div class="pane" id="p-cli" role="tabpanel" aria-labelledby="t-cli" hidden>
-    <div class="pane-top"><video controls preload="none" playsinline poster="img/poster_asistente.jpg" src="videos/SAPORITA_video_asistente.mp4"></video>
-    <div><h3>Solución para el cliente</h3><p class="role">El asistente vive el evento desde su móvil, sin descargar nada.</p><ul><li><b>Accede</b>Recibe su ruta y sus claves y confirma su llegada con un toque.</li><li><b>Sigue su ruta</b>Sabe a quién visitar, en qué orden y por qué.</li><li><b>Valora y gana</b>Puntúa a cada proveedor, suma puntos y desbloquea premios.</li><li><b>Opina</b>Deja su feedback, que llega a dirección y a cada proveedor.</li></ul></div></div>
-    <div class="phones"><figure><div class="ph-frame"><img src="img/c1_acceso.jpg" alt="Acceso del asistente" width="480" height="1038" loading="lazy"></div><figcaption><b>Accede</b>Recibe su ruta y sus claves y entra desde el navegador, sin descargar nada.</figcaption></figure><figure><div class="ph-frame"><img src="img/c2_ruta.jpg" alt="Ruta personal del asistente" width="480" height="1038" loading="lazy"></div><figcaption><b>Sigue su ruta</b>Sabe a quién visitar, en qué orden y por qué, con su plano numerado.</figcaption></figure><figure><div class="ph-frame"><img src="img/c3_valora.jpg" alt="Valoración de un proveedor" width="480" height="1038" loading="lazy"></div><figcaption><b>Valora y gana</b>Puntúa cada stand del 1 al 10, suma puntos y desbloquea premios.</figcaption></figure><figure><div class="ph-frame"><img src="img/c4_opina.jpg" alt="Agenda y feedback del asistente" width="480" height="1038" loading="lazy"></div><figcaption><b>Opina</b>Agenda del día y feedback sin filtros, que llega a dirección y a cada proveedor.</figcaption></figure></div>
-  </div>
-  <div class="pane" id="p-adm" role="tabpanel" aria-labelledby="t-adm" hidden>
-    <div class="pane-top"><video controls preload="none" playsinline poster="img/poster_superadmin.jpg" src="videos/SAPORITA_video_superadmin.mp4"></video>
-    <div><h3>Solución para el administrador</h3><p class="role">Dirección monta el evento y lo lee en directo, desde un único panel.</p><ul><li><b>Crea el evento</b>Identidad, logística, programa y sorteo final.</li><li><b>Configura</b>Plano y proveedores, objetivos, puntos, premios y materiales de marca.</li><li><b>Publica</b>Del borrador al cierre, avisando a cada perfil de lo que cambia.</li><li><b>Mide</b>Resumen ejecutivo en directo y tabla de control.</li></ul></div></div>
-    <div class="phases"><div class="ph"><div class="txt"><p class="n">Fase 1 · Crear el evento</p><h3>Monta el evento en un solo constructor.</h3><p>Dirección define el evento y ve al momento qué falta para tenerlo listo.</p><ul><li>Nombre, ciudad, fecha, lugar y aforo</li><li>Programa del día y sorteo final</li><li>Indicador de preparación en tiempo real</li></ul></div><img class="shot" src="img/a1_crear.jpg" alt="Constructor de evento con el indicador de preparación" width="1200" height="750" loading="lazy"></div><div class="ph"><div class="txt"><p class="n">Fase 2 · Plano y proveedores</p><h3>Coloca a cada proveedor en su stand.</h3><p>El plano se adapta al espacio y cada proveedor tiene su ficha.</p><ul><li>Arrastra cada proveedor a su stand</li><li>Ficha con novedades, condiciones del evento y demos</li><li>Añade o quita stands según el espacio</li></ul></div><img class="shot" src="img/a2_plano.jpg" alt="Plano del evento con los proveedores en sus stands" width="1200" height="793" loading="lazy"></div><div class="ph"><div class="txt"><p class="n">Fase 3 · Equipo y premios</p><h3>Objetivos, premios y marca, a medida.</h3><p>Todo lo que verán comerciales y asistentes se configura en un mismo sitio.</p><ul><li>Objetivos para cada comercial: invitados, asistentes, cierres e importe</li><li>Puntos y premios para los asistentes</li><li>Creatividades y materiales de marca listos para el equipo</li></ul></div><img class="shot" src="img/a3_premios.jpg" alt="Configuración de puntos y premios" width="1200" height="750" loading="lazy"></div><div class="ph"><div class="txt"><p class="n">Fase 4 · Publicar y medir</p><h3>Lo publica y lo lee en directo.</h3><p>El evento pasa de borrador a cerrado avisando a cada perfil, y los datos llegan al momento.</p><ul><li>Borrador, publicado, en curso y cerrado</li><li>Indicadores, embudo comercial y ranking de proveedores en directo</li><li>Tabla de control, cliente a cliente</li></ul></div><img class="shot" src="img/f3_directo.jpg" alt="Resumen ejecutivo del evento en directo" width="1200" height="584" loading="lazy"></div></div>
-  </div>
-</div></section>
-
-<section class="band" id="valor"><div class="in">
-  <p class="kick">Qué aporta</p>
-  <h2>Un retorno que cada área puede ver.</h2>
-  <div class="ben">
-    <div class="card"><h3>Dirección</h3><ul><li>Visión en directo de todo el equipo</li><li>Retorno medible de cada evento</li><li>Comparar ediciones y ciudades</li></ul></div>
-    <div class="card"><h3>Equipo comercial</h3><ul><li>Menos tiempo en listas y mensajes</li><li>Visitas preparadas con criterio</li><li>Seguimiento de cierres a 48 h</li></ul></div>
-    <div class="card"><h3>Comunicación y marketing</h3><ul><li>Campaña con kit visual coherente</li><li>Experiencia de marca en el móvil del asistente</li><li>Feedback real para la próxima edición</li></ul></div>
-    <div class="card"><h3>Proveedores con stand</h3><ul><li>Interés medido por stand</li><li>Comentarios y peticiones de muestra</li><li>Argumentos para renovar su participación</li></ul></div>
-  </div>
-</div></section>
-
-<section class="band rc" id="marcha"><div class="in">
-  <p class="kick">Puesta en marcha</p>
-  <h2>De la idea al servicio.</h2>
-  <p class="lead" style="margin-top:16px;color:var(--ink)">Una metodología con pasos verificables. El primero ya está hecho: el prototipo funciona.</p>
-  <div class="steps">
-    <div class="step now"><p class="k">1</p><h3>Diagnóstico</h3><p>Necesidades, procesos y oportunidades del evento, con una línea de base.</p><span class="badge">Hecho</span></div>
-    <div class="step now"><p class="k">2</p><h3>Diseño y prototipo</h3><p>Impacto, viabilidad, privacidad y riesgos, sobre una app que ya se puede probar.</p><span class="badge">Hecho</span></div>
-    <div class="step accept"><p class="k">3</p><h3>Aceptación del presupuesto</h3><p>Revisión y firma de la propuesta económica: implementación y pago por evento.</p><span class="badge next">Siguiente paso</span></div>
-    <div class="step"><p class="k">4</p><h3>Piloto</h3><p>Una solución acotada, probada con usuarios reales en el próximo evento.</p></div>
-    <div class="step"><p class="k">5</p><h3>Implementación</h3><p>Integración, imagen de marca, formación del equipo y supervisión humana.</p></div>
-    <div class="step"><p class="k">6</p><h3>Medición y mejora</h3><p>Tiempo ahorrado, calidad, adopción y resultados, evento a evento.</p></div>
   </div>
 </div></section>
 
 <section class="band closing" id="contacto"><div class="in wrap">
   <div>
-    <h2>Lo presencial, convertido en dato. Evento a evento.</h2>
-    <p>La propuesta económica, con la fase de implementación y el modelo de pago por evento, se entrega en un documento aparte. Hablemos de cómo ponerla en marcha para la próxima edición.</p>
+    <h2>¿Un reto que creías imposible de resolver? Hablemos.</h2>
+    <p>Partimos de cómo trabaja tu equipo para diseñar herramientas a medida que se notan en el día a día y en los resultados.</p>
     <a class="btn lime" href="mailto:solutions@rubioclotet.com">Escríbenos</a>
   </div>
   <div class="contact">
@@ -348,7 +291,7 @@ footer img{height:44px;width:auto}
   </div>
 </div></section>
 <footer class="band" style="padding-top:0"><div class="in">
-  <span>RUBIOCLOTET · AI Solutions · 2026. Pantallas del prototipo con datos de demostración.</span>
+  <span>RUBIOCLOTET · AI Solutions · 2026</span>
 </div></footer>
 
 <script>

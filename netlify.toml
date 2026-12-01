@@ -9,11 +9,8 @@
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
 
-# Los vídeos y las imágenes no cambian a menudo: caché larga.
-[[headers]]
-  for = "/videos/*"
-  [headers.values]
-    Cache-Control = "public, max-age=604800"
+# Las imágenes públicas no cambian a menudo: caché larga.
+# (Todo lo que hay en /cbg lo sirve la función de acceso, sin caché.)
 [[headers]]
   for = "/img/*"
   [headers.values]
