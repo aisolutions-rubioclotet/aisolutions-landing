@@ -243,6 +243,14 @@ dialog.qdlg::backdrop{background:rgba(4,19,10,.6);backdrop-filter:blur(3px)}
 .cta-in h2{font-size:clamp(28px,3.4vw,44px)}
 .mnav a.mnav-q{color:var(--leaf)}
 .btn.lime.talk{color:var(--deep)}
+.subnav{position:absolute;left:0;right:0;top:100%;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 96%,transparent);backdrop-filter:blur(8px);animation:snIn .2s ease}
+@keyframes snIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.sn-in{max-width:1240px;margin:0 auto;padding:8px max(5vw,16px);display:flex;align-items:center;gap:20px}
+.sn-k{font-size:14px;font-weight:700;color:var(--mute);white-space:nowrap}
+.sn-tabs{display:flex;gap:8px;flex:1}
+.sn-t{font:inherit;font-weight:800;font-size:15px;border:2px solid var(--ink);background:none;color:var(--ink);border-radius:999px;padding:8px 18px;cursor:pointer;min-height:40px}
+.sn-t[aria-selected=true]{background:var(--deep);border-color:var(--deep);color:#fff}
+@media(max-width:560px){.sn-k{display:none}.sn-tabs{gap:6px}.sn-t{flex:1;padding:8px 6px;font-size:14px}}
 </style>
 </head>
 <body>
@@ -253,6 +261,14 @@ dialog.qdlg::backdrop{background:rgba(4,19,10,.6);backdrop-filter:blur(3px)}
   <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button>
 </div>
 <div class="mnav" id="mnav" hidden><a href="#presupuesto" data-open-quote class="mnav-q">Presupuesto</a><a href="#propuesta">Propuesta</a><a href="#reto">El reto</a><a href="#solucion">La solución</a><a href="#valor">Qué aporta</a><a href="#marcha">Puesta en marcha</a><a href="#reto" data-open-reto>Explícanos tu reto</a><a href="/">← RUBIOCLOTET AI Solutions</a></div>
+<div class="subnav" id="subnav" hidden><div class="sn-in">
+  <span class="sn-k">La solución</span>
+  <div class="sn-tabs" role="tablist" aria-label="Cambiar de solución">
+    <button type="button" class="sn-t" data-tab="t-com" aria-selected="true">Comercial</button>
+    <button type="button" class="sn-t" data-tab="t-cli" aria-selected="false">Cliente</button>
+    <button type="button" class="sn-t" data-tab="t-adm" aria-selected="false">Administrador</button>
+  </div>
+</div></div>
 </nav>
 
 <header class="band" id="propuesta"><div class="in hero">
@@ -606,7 +622,14 @@ dialog.rdlg::backdrop{background:rgba(10,10,10,.6);backdrop-filter:blur(3px)}
 {
   const tabs=[...document.querySelectorAll('.tab3')];
   const pick=t=>{tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);const p=document.getElementById(x.getAttribute('aria-controls'));p.hidden=!on;if(!on){const v=p.querySelector('video');if(v)v.pause();}});};
-  tabs.forEach(t=>t.addEventListener('click',()=>pick(t)));
+  const snb=[...document.querySelectorAll('.sn-t')];
+  const sync=t=>snb.forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t.id));
+  tabs.forEach(t=>t.addEventListener('click',()=>{pick(t);sync(t);}));
+  const sn=document.getElementById('subnav'),sol=document.getElementById('solucion'),t3=document.querySelector('.tabs3'),nv=document.querySelector('nav');
+  snb.forEach(b=>b.addEventListener('click',()=>{const t=document.getElementById(b.dataset.tab);pick(t);sync(t);
+    const y=sol.getBoundingClientRect().top+scrollY-nv.offsetHeight;history.replaceState(null,'','#solucion');window.scrollTo({top:y,behavior:'smooth'});}));
+  const chk=()=>{const nb=nv.querySelector('.in').getBoundingClientRect().bottom;const show=t3.getBoundingClientRect().bottom<nb&&sol.getBoundingClientRect().bottom>nb+120;if(sn.hidden===show)sn.hidden=!show;};
+  addEventListener('scroll',chk,{passive:true});addEventListener('resize',chk);chk();
   const bg=document.getElementById('burger'),mn=document.getElementById('mnav');
   const setM=o=>{bg.setAttribute('aria-expanded',o);bg.setAttribute('aria-label',o?'Cerrar menú':'Abrir menú');mn.hidden=!o;};
   bg.addEventListener('click',()=>setM(mn.hidden));
