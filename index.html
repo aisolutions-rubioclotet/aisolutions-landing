@@ -225,6 +225,7 @@ dialog.rdlg::backdrop{background:rgba(10,10,10,.6);backdrop-filter:blur(3px)}
 #reto-form legend{font-weight:900;font-size:17px;display:flex;align-items:center;gap:10px;margin-bottom:10px;padding:0}
 #reto-form legend span{width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);display:inline-grid;place-items:center;font-size:14px;flex:none}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
+#reto-form .otro{margin-top:10px;width:100%;font:inherit;font-size:16px;padding:11px 12px;border:2px solid var(--ink);border-radius:8px;background:var(--bg);color:var(--ink)}
 .chips label{cursor:pointer}
 .chips input{position:absolute;opacity:0;width:1px;height:1px}
 .chips span{display:inline-block;border:2px solid var(--line);border-radius:999px;padding:8px 14px;font-size:15px;font-weight:700;min-height:40px}
@@ -382,7 +383,9 @@ dialog.rdlg::backdrop{background:rgba(10,10,10,.6);backdrop-filter:blur(3px)}
      <label><input type="radio" name="Departamento" value="Recursos humanos"><span>Recursos humanos</span></label>
      <label><input type="radio" name="Departamento" value="Compras y administración"><span>Compras y administración</span></label>
      <label><input type="radio" name="Departamento" value="Eventos"><span>Eventos</span></label>
+     <label><input type="radio" name="Departamento" value="Otro" data-otro="dep-otro"><span>Otro</span></label>
     </div>
+    <input class="otro" id="dep-otro" type="text" maxlength="80" placeholder="¿Qué área? Escríbela aquí" aria-label="Otra área" hidden>
    </fieldset>
    <fieldset><legend><span>2</span>¿Qué necesitáis conseguir?</legend>
     <div class="chips">
@@ -392,7 +395,9 @@ dialog.rdlg::backdrop{background:rgba(10,10,10,.6);backdrop-filter:blur(3px)}
      <label><input type="radio" name="Necesidad" value="Mejorar la experiencia del cliente"><span>Mejorar la experiencia del cliente</span></label>
      <label><input type="radio" name="Necesidad" value="Ordenar información y documentos"><span>Ordenar información y documentos</span></label>
      <label><input type="radio" name="Necesidad" value="Formar o informar al equipo"><span>Formar o informar al equipo</span></label>
+     <label><input type="radio" name="Necesidad" value="Otro" data-otro="nec-otro"><span>Otro</span></label>
     </div>
+    <input class="otro" id="nec-otro" type="text" maxlength="120" placeholder="¿Qué necesitáis? Escríbelo aquí" aria-label="Otra necesidad" hidden>
    </fieldset>
    <fieldset><legend><span>3</span>Tu reto, en una o dos frases</legend>
     <textarea name="Reto" id="r-reto" rows="3" maxlength="600" required placeholder="Ej.: Queremos saber qué clientes vienen a nuestras ferias y qué les interesa, sin depender de hojas de cálculo."></textarea>
@@ -443,9 +448,15 @@ dialog.rdlg::backdrop{background:rgba(10,10,10,.6);backdrop-filter:blur(3px)}
     rd.querySelectorAll('[data-close-reto]').forEach(b=>b.addEventListener('click',()=>rd.close()));
     rd.addEventListener('click',e=>{if(e.target===rd)rd.close();});
     if(location.hash==='#reto')rd.showModal();
+    f.querySelectorAll('.chips input[type=radio]').forEach(r=>r.addEventListener('change',()=>{
+      const grp=f.querySelectorAll('input[name="'+r.name+'"]');
+      grp.forEach(x=>{if(x.dataset.otro){const box=document.getElementById(x.dataset.otro);box.hidden=!x.checked;box.required=x.checked;if(x.checked)box.focus();}});
+    }));
+    f.addEventListener('reset',()=>f.querySelectorAll('.otro').forEach(b=>{b.hidden=true;b.required=false;}));
     f.addEventListener('submit',async e=>{
       e.preventDefault();err.hidden=true;
       const d=new FormData(f);
+      for(const [k,id] of [['Departamento','dep-otro'],['Necesidad','nec-otro']]){if(d.get(k)==='Otro'){const t=document.getElementById(id).value.trim();d.set(k,t?'Otro: '+t:'Otro');}}
       document.getElementById('r-subject').value='Nuevo reto · '+(d.get('Empresa')||'')+' · '+(d.get('Departamento')||'')+' · '+(d.get('Necesidad')||'');
       d.set('subject',document.getElementById('r-subject').value);
       send.disabled=true;send.textContent='Enviando…';
