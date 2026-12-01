@@ -1,4 +1,4 @@
-// Protege las propuestas privadas (/cbg, /osonaevents) con un código de acceso cada una.
+// Protege las propuestas privadas (/cbg, /osonaevents, /capturai) con un código de acceso cada una.
 // Los códigos viven en variables de entorno de Netlify (no en el repositorio).
 // Si el visitante envía el código correcto, se guarda una cookie durante 30 días.
 // Para añadir una propuesta nueva: una entrada en GATES y su ruta en config.path.
@@ -8,6 +8,7 @@ type Gate = { key: string; env: string; lang: "es" | "ca" };
 const GATES: Record<string, Gate> = {
   cbg: { key: "cbg", env: "CBG_ACCESS_CODE", lang: "es" },
   osonaevents: { key: "osonaevents", env: "OSONA_ACCESS_CODE", lang: "ca" },
+  capturai: { key: "capturai", env: "CAPTURAI_ACCESS_CODE", lang: "es" },
 };
 
 const T = {
@@ -121,5 +122,5 @@ export default async (req: Request, context: Context) => {
 };
 
 export const config: Config = {
-  path: ["/cbg", "/cbg/*", "/osonaevents", "/osonaevents/*"],
+  path: ["/cbg", "/cbg/*", "/osonaevents", "/osonaevents/*", "/capturai", "/capturai/*"],
 };

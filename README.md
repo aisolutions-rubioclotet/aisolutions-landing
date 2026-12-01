@@ -36,6 +36,7 @@ Todas pasan por `netlify/edge-functions/private-gate.ts`, cada una con su códig
 | --- | --- | --- |
 | `/cbg/` | SAPORITA (CBG) | `CBG_ACCESS_CODE` |
 | `/osonaevents/` | Osona Events (Osona Turisme), en catalán | `OSONA_ACCESS_CODE` |
+| `/capturai/` | Captur.AI (producto propio) | `CAPTURAI_ACCESS_CODE` |
 
 Para añadir una nueva: crear la carpeta con su `index.html` (con los marcadores del footer común),
 añadir una entrada en `GATES` y su ruta en `config.path`, y crear la variable de entorno en Netlify.
