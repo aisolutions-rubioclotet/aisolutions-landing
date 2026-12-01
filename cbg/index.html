@@ -157,7 +157,7 @@ nav .links a:hover{color:var(--ink)}
 .ben .card h3{text-transform:none;font-size:20px;letter-spacing:-.01em}
 .ben ul{margin:10px 0 0;padding-left:18px;color:var(--mute);font-size:16px;display:grid;gap:6px}
 /* steps */
-.steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;margin-top:40px;border-top:2px solid var(--ink)}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin-top:40px;border-top:2px solid var(--ink)}
 .step{padding:22px 18px 0 0}
 .step .k{font-weight:900;font-size:40px;line-height:1;color:var(--leaf)}
 .step h3{margin:12px 0 8px;font-size:19px}
@@ -177,7 +177,7 @@ footer{background:#111;color:#9a9a9a;font-size:14px}
 footer .in{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center;border-top:1px solid #2a2a2a;padding-top:22px}
 footer img{height:44px;width:auto}
 @media(max-width:1100px) and (min-width:861px){.rc-cols{grid-template-columns:repeat(2,minmax(0,1fr))}.rc-cols .col:last-child{grid-column:1/-1}}
-@media(max-width:980px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.ben{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(3,minmax(0,1fr));border-top:0}.step{border-top:2px solid var(--ink);padding-bottom:22px}}
+@media(max-width:980px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.ben{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr));border-top:0}.step{border-top:2px solid var(--ink);padding-bottom:22px}}
 @media(max-width:860px){.talk{display:none}.burger{display:flex}.rc-head,.rc-proj{grid-template-columns:minmax(0,1fr)}.rc-cols{grid-template-columns:minmax(0,1fr)}nav .links{display:none}nav .in{justify-content:space-between}.hero,.rc .top,.prob .wrap,.ph,.pane-top,.closing .wrap{grid-template-columns:minmax(0,1fr)}.phones{grid-template-columns:repeat(2,minmax(0,1fr))}.ph:nth-child(even) .txt{order:0}.grid3,.projects{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.tabs3{grid-template-columns:minmax(0,1fr)}.tab3{padding:12px 16px}body{font-size:16px}.grid3,.grid2,.grid4,.projects,.ben,.steps{grid-template-columns:minmax(0,1fr)}.phone{width:32%}.projects img{max-height:300px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -194,6 +194,62 @@ footer img{height:44px;width:auto}
 .back:hover{color:var(--ink)}
 @media(max-width:860px){.proj-cards{grid-template-columns:repeat(3,minmax(0,1fr))}.pcard img{max-height:220px}}
 @media(max-width:560px){.proj-cards{grid-template-columns:minmax(0,1fr)}.pcard img{max-height:300px}}
+
+/* ===== Presupuesto ===== */
+.step .openq{margin-top:12px;border:0;cursor:pointer;font:inherit;font-weight:900;font-size:15px;padding:10px 18px}
+dialog.qdlg{width:min(1040px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border:0;border-radius:16px;padding:0;background:var(--bg);color:var(--ink);box-shadow:0 40px 80px -20px rgba(0,0,0,.5)}
+dialog.qdlg::backdrop{background:rgba(4,19,10,.6);backdrop-filter:blur(3px)}
+.q-in{padding:clamp(18px,3vw,36px)}
+.q-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:22px}
+.q-head h2{font-size:clamp(26px,3vw,38px)}
+.q-head .kick{margin-bottom:6px}
+.q-x{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);background:none;color:var(--ink);font-size:22px;line-height:1;cursor:pointer}
+.q-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.q-card{border:1px solid var(--line);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:10px;background:var(--bg)}
+.q-card.dark{background:var(--deep);border-color:var(--deep);color:#f2f5ee}
+.q-card .n{font-size:13px;font-weight:900;color:var(--leaf);text-transform:uppercase;letter-spacing:.06em}
+.q-card.dark .n{color:var(--lime)}
+.q-card h3{font-size:20px}
+.price{font-size:clamp(30px,3.2vw,40px);font-weight:900;letter-spacing:-.02em;line-height:1.1}
+.price small{display:block;margin-top:4px}
+.price small{font-size:15px;font-weight:700;letter-spacing:0;color:var(--mute)}
+.q-card.dark .price small,.q-card.dark .muted{color:rgba(242,245,238,.7)}
+.muted{color:var(--mute);font-size:15px}
+.q-card ul{margin:0;padding-left:18px;font-size:15px;display:grid;gap:4px}
+.when{margin-top:auto;font-size:13px;font-weight:900;background:var(--panel);border-radius:999px;padding:6px 12px;align-self:flex-start}
+.q-card.dark .when{background:rgba(197,244,66,.15);color:var(--lime)}
+.seg{display:inline-flex;border:2px solid var(--ink);border-radius:999px;padding:3px;gap:2px;align-self:flex-start}
+.seg button{font:inherit;font-weight:900;font-size:14px;border:0;background:none;color:var(--ink);padding:7px 14px;border-radius:999px;cursor:pointer;min-height:36px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.save{font-size:13px;font-weight:900;color:var(--leaf)}
+.tiers{width:100%;border-collapse:collapse;font-size:15px}
+.tiers td{padding:6px 0;border-top:1px solid rgba(242,245,238,.18)}
+.tiers td:last-child{text-align:right;font-weight:900;white-space:nowrap;color:var(--lime)}
+.calc{margin-top:22px;border:1px solid var(--line);border-radius:12px;padding:clamp(16px,2.4vw,26px);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(18px,3vw,36px);background:var(--panel)}
+.calc h3{font-size:20px;margin-bottom:6px}
+.rng{display:grid;gap:6px;margin-top:16px}
+.rng label{display:flex;justify-content:space-between;font-weight:700;font-size:15px}
+.rng output{font-weight:900;font-variant-numeric:tabular-nums}
+.rng input{width:100%;accent-color:var(--leaf);height:28px}
+.total{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:4px}
+.total .big{font-size:clamp(36px,4vw,52px);font-weight:900;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+.brk{width:100%;border-collapse:collapse;font-size:15px;margin-top:12px}
+.brk td{padding:7px 0;border-top:1px solid var(--line)}
+.brk td:last-child{text-align:right;font-weight:900;white-space:nowrap;font-variant-numeric:tabular-nums}
+.fig{position:relative;height:200px;margin-top:14px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font:13px Lato,Arial,sans-serif;fill:var(--mute)}
+.year{margin-top:22px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.year div{padding:16px 18px;border-right:1px solid var(--line)}
+.year div:last-child{border-right:0;background:var(--deep);color:#fff}
+.year b{display:block;font-size:22px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.year span{font-size:13px;color:var(--mute)}
+.year div:last-child span{color:rgba(255,255,255,.7)}
+.bill{margin-top:22px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.bill div{border-left:4px solid var(--lime);padding:4px 0 4px 14px;font-size:15px}
+.bill b{display:block;font-size:16px}
+.q-foot{margin-top:22px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
+@media(max-width:860px){.q-cards{grid-template-columns:minmax(0,1fr)}.calc{grid-template-columns:minmax(0,1fr)}.year{grid-template-columns:repeat(2,minmax(0,1fr))}.year div:nth-child(2){border-right:0}.year div{border-bottom:1px solid var(--line)}.bill{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -283,18 +339,17 @@ footer img{height:44px;width:auto}
   <div class="steps">
     <div class="step now"><p class="k">1</p><h3>Diagnóstico</h3><p>Necesidades, procesos y oportunidades del evento, con una línea de base.</p><span class="badge">Hecho</span></div>
     <div class="step now"><p class="k">2</p><h3>Diseño y prototipo</h3><p>Impacto, viabilidad, privacidad y riesgos, sobre una app que ya se puede probar.</p><span class="badge">Hecho</span></div>
-    <div class="step accept"><p class="k">3</p><h3>Aceptación del presupuesto</h3><p>Revisión y firma de la propuesta económica: implementación y pago por evento.</p><span class="badge next">Siguiente paso</span></div>
-    <div class="step"><p class="k">4</p><h3>Piloto</h3><p>Una solución acotada, probada con usuarios reales en el próximo evento.</p></div>
-    <div class="step"><p class="k">5</p><h3>Implementación</h3><p>Integración, imagen de marca, formación del equipo y supervisión humana.</p></div>
-    <div class="step"><p class="k">6</p><h3>Medición y mejora</h3><p>Tiempo ahorrado, calidad, adopción y resultados, evento a evento.</p></div>
+    <div class="step accept"><p class="k">3</p><h3>Aceptación del presupuesto</h3><p>Revisión y firma de la propuesta económica: onboarding, licencia anual y uso por evento.</p><button type="button" class="btn lime openq" data-open-quote>Ver presupuesto</button></div>
+    <div class="step"><p class="k">4</p><h3>Implementación</h3><p>Integración, imagen de marca, formación del equipo y supervisión humana.</p></div>
+    <div class="step"><p class="k">5</p><h3>Medición y mejora</h3><p>Tiempo ahorrado, calidad, adopción y resultados, evento a evento.</p></div>
   </div>
 </div></section>
 
 <section class="band closing" id="contacto"><div class="in wrap">
   <div>
     <h2>Lo presencial, convertido en dato. Evento a evento.</h2>
-    <p>La propuesta económica, con la fase de implementación y el modelo de pago por evento, se entrega en un documento aparte. Hablemos de cómo ponerla en marcha para la próxima edición.</p>
-    <a class="btn lime" href="mailto:solutions@rubioclotet.com">Escríbenos</a>
+    <p>Consulta la propuesta económica: onboarding, licencia Always-On y uso por evento, con el cálculo según el número de comerciales y clientes. Hablemos de cómo ponerla en marcha para la próxima edición.</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:28px"><button type="button" class="btn lime" data-open-quote style="margin:0;border:0;cursor:pointer;font:inherit;font-weight:700">Ver presupuesto</button><a class="btn line" href="mailto:solutions@rubioclotet.com" style="margin:0;color:#fff;box-shadow:inset 0 0 0 2px #fff">Escríbenos</a></div>
   </div>
   <div class="contact">
     <img src="/img/rc_white.png" alt="RUBIOCLOTET AI Solutions" style="height:64px;width:auto;margin-bottom:10px">
@@ -303,6 +358,90 @@ footer img{height:44px;width:auto}
     <span>Plaça Enric González i Tornés, 1 · 08500 Vic</span>
   </div>
 </div></section>
+
+<dialog class="qdlg" id="quote" aria-labelledby="q-title">
+ <div class="q-in">
+  <div class="q-head">
+   <div><p class="kick">Propuesta económica 2027</p><h2 id="q-title">SAPORITA · App de control de eventos</h2></div>
+   <button type="button" class="q-x" data-close-quote aria-label="Cerrar presupuesto">×</button>
+  </div>
+
+  <div class="q-cards">
+   <div class="q-card">
+    <p class="n">1 · Onboarding</p>
+    <h3>Puesta en marcha</h3>
+    <p class="price">5.990 €<small> + IVA · pago único</small></p>
+    <ul>
+     <li>4 sesiones de onboarding de 1 hora impartidas por RUBIOCLOTET</li>
+     <li>Para el equipo de administración y el equipo comercial de CBG</li>
+     <li>La app configurada con la marca SAPORITA y lista para crear el primer evento</li>
+    </ul>
+    <span class="when">Se factura al firmar</span>
+   </div>
+   <div class="q-card">
+    <p class="n">2 · Licencia Always-On</p>
+    <h3>La plataforma, todo el año</h3>
+    <div class="seg" role="group" aria-label="Modalidad de pago"><button type="button" id="pl-a" aria-pressed="true">Anual</button><button type="button" id="pl-m" aria-pressed="false">Mensual</button></div>
+    <p class="price"><span id="lic-p">390 €</span><small> /mes + IVA</small></p>
+    <p class="save" id="lic-note">4.680 € al año, pago al inicio · ahorras 1.200 €</p>
+    <ul>
+     <li>Dirección crea y configura eventos ilimitados</li>
+     <li>Seguimiento de todos los eventos, día a día</li>
+     <li>Espacio de cada comercial y área de clientes</li>
+     <li>Alojamiento, seguridad, soporte y actualizaciones</li>
+    </ul>
+    <span class="when" id="lic-when">Se factura al inicio del año</span>
+   </div>
+   <div class="q-card dark">
+    <p class="n">3 · Uso en directo</p>
+    <h3>Por evento, según uso real</h3>
+    <p class="price">190 €<small> por evento + uso</small></p>
+    <table class="tiers"><tbody>
+     <tr><td>Comerciales 1 a 5</td><td>49 € c/u</td></tr>
+     <tr><td>Comercial a partir del 6.º</td><td>29 € c/u</td></tr>
+     <tr><td>Clientes 1 a 10</td><td>6 € c/u</td></tr>
+     <tr><td>Cliente a partir del 11.º</td><td>3,50 € c/u</td></tr>
+    </tbody></table>
+    <p class="muted">Cuantos más comerciales y clientes, menos cuesta cada uno.</p>
+    <span class="when">Se factura al acabar cada evento</span>
+   </div>
+  </div>
+
+  <div class="calc">
+   <div>
+    <h3>Calcula el coste de un evento</h3>
+    <p class="muted">Mueve los controles para ver cómo cambia.</p>
+    <div class="rng"><label for="r-com">Comerciales que usan la app <output id="o-com">4</output></label><input type="range" id="r-com" min="1" max="20" value="4"></div>
+    <div class="rng"><label for="r-cli">Clientes que usan la app <output id="o-cli">60</output></label><input type="range" id="r-cli" min="0" max="300" step="5" value="60"></div>
+    <div class="rng"><label for="r-ev">Eventos SAPORITA al año <output id="o-ev">2</output></label><input type="range" id="r-ev" min="1" max="12" value="2"></div>
+   </div>
+   <div>
+    <p class="muted">Coste de uso de un evento</p>
+    <div class="total"><span class="big" id="t-ev">0 €</span><span class="muted" id="t-per">+ IVA</span></div>
+    <table class="brk"><tbody id="brk"></tbody></table>
+    <div class="fig" id="fig" role="img" aria-label="Coste del evento según el número de clientes"></div>
+   </div>
+  </div>
+
+  <div class="year" aria-label="Estimación del primer año">
+   <div><span>Onboarding</span><b>5.990 €</b></div>
+   <div><span id="y-lic-l">Licencia anual</span><b id="y-lic">4.680 €</b></div>
+   <div><span id="y-ev-l">2 eventos</span><b id="y-ev">0 €</b></div>
+   <div><span>Total primer año + IVA</span><b id="y-tot">0 €</b></div>
+  </div>
+
+  <div class="bill">
+   <div><b>Al firmar, al inicio del año</b>Onboarding y licencia Always-On (anual, o el primer mes si es mensual).</div>
+   <div><b>Cada mes, si eliges mensual</b>Licencia sin permanencia: puedes darla de baja cuando quieras.</div>
+   <div><b>Al acabar cada evento</b>El uso en directo, según los comerciales y clientes que han usado la app.</div>
+  </div>
+
+  <div class="q-foot">
+   <span>Precios en euros, IVA no incluido. A partir del segundo año, sin onboarding.</span>
+   <a class="btn lime" href="mailto:solutions@rubioclotet.com?subject=Propuesta%20SAPORITA%202027">Aceptar o comentar la propuesta</a>
+  </div>
+ </div>
+</dialog>
 <footer class="band" style="padding-top:0"><div class="in">
   <span>RUBIOCLOTET · AI Solutions · 2026. Pantallas del prototipo con datos de demostración.</span>
 </div></footer>
@@ -316,6 +455,60 @@ footer img{height:44px;width:auto}
   const setM=o=>{bg.setAttribute('aria-expanded',o);bg.setAttribute('aria-label',o?'Cerrar menú':'Abrir menú');mn.hidden=!o;};
   bg.addEventListener('click',()=>setM(mn.hidden));
   mn.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setM(false)));
+
+  const dq=document.getElementById('quote');
+  if(dq){
+    const eur=n=>new Intl.NumberFormat('es-ES',{useGrouping:'always',maximumFractionDigits:n%1?2:0,minimumFractionDigits:n%1?2:0}).format(n)+' €';
+    const P={base:190,com:[5,49,29],cli:[10,6,3.5],licA:390,licM:490};
+    const cost=(c,k)=>{const cm=Math.min(c,P.com[0])*P.com[1]+Math.max(0,c-P.com[0])*P.com[2];const cl=Math.min(k,P.cli[0])*P.cli[1]+Math.max(0,k-P.cli[0])*P.cli[2];return{cm,cl,t:P.base+cm+cl};};
+    let annual=true;
+    const $=id=>document.getElementById(id);
+    const fig=$('fig');
+    const draw=()=>{
+      const c=+$('r-com').value,k=+$('r-cli').value,ev=+$('r-ev').value;
+      $('o-com').textContent=c;$('o-cli').textContent=k;$('o-ev').textContent=ev;
+      const r=cost(c,k);
+      $('t-ev').textContent=eur(r.t);
+      $('t-per').textContent=k?'+ IVA · '+eur(Math.round(r.t/k*100)/100)+' por cliente':'+ IVA';
+      const c1=Math.min(c,5),c2=Math.max(0,c-5),k1=Math.min(k,10),k2=Math.max(0,k-10);
+      const rows=[['Activación del evento',P.base],[c1+' comercial'+(c1===1?'':'es')+' × 49 €',c1*49]];
+      if(c2)rows.push([c2+' comercial'+(c2===1?'':'es')+' más × 29 €',c2*29]);
+      if(k1)rows.push([k1+' cliente'+(k1===1?'':'s')+' × 6 €',k1*6]);
+      if(k2)rows.push([k2+' cliente'+(k2===1?'':'s')+' más × 3,50 €',k2*3.5]);
+      $('brk').innerHTML=rows.map(x=>'<tr><td>'+x[0]+'</td><td>'+eur(x[1])+'</td></tr>').join('');
+      const lic=annual?P.licA*12:P.licM*12;
+      $('y-lic-l').textContent=annual?'Licencia anual':'Licencia mensual × 12';$('y-lic').textContent=eur(lic);
+      $('y-ev-l').textContent=ev+' evento'+(ev===1?'':'s')+' como este';$('y-ev').textContent=eur(r.t*ev);
+      $('y-tot').textContent=eur(5990+lic+r.t*ev);
+      const W=fig.clientWidth,H=fig.clientHeight;if(!W)return;
+      const L=46,R=12,T=14,B=26,max=300,ymax=Math.ceil(cost(20,300).t/500)*500;
+      const x=v=>L+(W-L-R)*v/max,y=v=>T+(H-T-B)*(1-v/ymax);
+      let d='';for(let v=0;v<=max;v+=5)d+=(v?'L':'M')+x(v).toFixed(1)+','+y(cost(c,v).t).toFixed(1);
+      let lin='';const per0=(cost(c,10).t-cost(c,0).t)/10;for(let v=0;v<=max;v+=5)lin+=(v?'L':'M')+x(v).toFixed(1)+','+y(cost(c,0).t+per0*v).toFixed(1);
+      const ticks=[0,100,200,300].map(v=>'<text x="'+x(v)+'" y="'+(H-6)+'" text-anchor="middle">'+v+'</text>').join('');
+      const yt=[0,ymax/2,ymax].map(v=>'<text x="'+(L-8)+'" y="'+(y(v)+4)+'" text-anchor="end">'+(v/1000).toLocaleString('es-ES')+'k</text><line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="currentColor" opacity=".12"/>').join('');
+      fig.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" style="color:var(--ink)">'+yt+ticks+
+        '<path d="'+lin+'" fill="none" stroke="currentColor" stroke-dasharray="4 4" opacity=".35"/>'+
+        '<path d="'+d+'" fill="none" stroke="var(--leaf)" stroke-width="3"/>'+
+        '<line x1="'+x(k)+'" x2="'+x(k)+'" y1="'+T+'" y2="'+(H-B)+'" stroke="var(--leaf)" opacity=".4"/>'+
+        '<circle cx="'+x(k)+'" cy="'+y(r.t)+'" r="6" fill="var(--lime)" stroke="var(--deep)" stroke-width="2"/>'+
+        '<text x="'+(W-R)+'" y="'+(T+12)+'" text-anchor="end">— coste real · - - si fuera proporcional</text>'+
+        '<text x="'+(W-R)+'" y="'+(H-B-6)+'" text-anchor="end">clientes</text></svg>';
+    };
+    const setPlan=a=>{annual=a;$('pl-a').setAttribute('aria-pressed',a);$('pl-m').setAttribute('aria-pressed',!a);
+      $('lic-p').textContent=eur(a?P.licA:P.licM);
+      $('lic-note').textContent=a?'4.680 € al año, pago al inicio · ahorras 1.200 €':'Sin permanencia · baja cuando quieras';
+      $('lic-when').textContent=a?'Se factura al inicio del año':'Se factura cada mes';draw();};
+    $('pl-a').addEventListener('click',()=>setPlan(true));$('pl-m').addEventListener('click',()=>setPlan(false));
+    ['r-com','r-cli','r-ev'].forEach(id=>$(id).addEventListener('input',draw));
+    const ro=new ResizeObserver(draw);ro.observe(fig);
+    document.querySelectorAll('[data-open-quote]').forEach(b=>b.addEventListener('click',()=>{dq.showModal();draw();}));
+    dq.querySelector('[data-close-quote]').addEventListener('click',()=>dq.close());
+    dq.addEventListener('click',e=>{if(e.target===dq)dq.close();});
+    if(location.hash==='#presupuesto'){dq.showModal();}
+    draw();
+  }
+
 
 }
 </script>
