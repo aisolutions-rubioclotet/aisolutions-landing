@@ -194,16 +194,69 @@ footer img{height:44px;width:auto}
 .back:hover{color:var(--ink)}
 @media(max-width:860px){.proj-cards{grid-template-columns:repeat(3,minmax(0,1fr))}.pcard img{max-height:220px}}
 @media(max-width:560px){.proj-cards{grid-template-columns:minmax(0,1fr)}.pcard img{max-height:300px}}
+
+/* ===== Timbal ===== */
+.timbal{margin-top:clamp(28px,3.5vw,44px);background:#111;color:#f2f2f2;border-radius:10px;padding:clamp(22px,3vw,36px);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(22px,3vw,44px);align-items:start}
+.tb-kick{font-size:14px;font-weight:700;color:#bdbdbd;margin-bottom:10px}
+.tb-logo{width:min(100%,190px);height:auto;margin-bottom:18px}
+.timbal h3{font-size:clamp(22px,2.2vw,28px);line-height:1.15;margin-bottom:12px}
+.timbal .tb-intro p:last-child{color:#cfcfcf;font-size:16px}
+.tb-points{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tb-points div{border-top:2px solid var(--lime);padding-top:10px;font-size:15px;color:#cfcfcf;line-height:1.45}
+.tb-points b{display:block;color:#fff;font-size:16px;margin-bottom:2px}
+.new{display:inline-block;margin-left:6px;background:var(--lime);color:var(--deep);font-size:11px;font-weight:900;letter-spacing:.06em;padding:2px 8px;border-radius:999px;vertical-align:2px}
+.li-new{background:color-mix(in srgb,var(--lime) 16%,transparent);border-radius:6px;padding:9px 10px;border-top:0;margin-top:2px}
+.lime-t{color:var(--lime);display:block}
+.reto-note{font-size:16px;border-left:3px solid var(--lime);padding-left:12px;color:#e8e8e8!important}
+.seal{display:flex;align-items:center;gap:18px;border:1px solid #333;border-radius:10px;padding:14px 18px;max-width:640px}
+.seal img{width:110px;height:auto;flex:none}
+.seal b{display:block;color:#fff;font-size:15px}
+.seal span{font-size:14px;color:#9a9a9a}
+footer .in{align-items:center}
+/* ===== Reto form ===== */
+dialog.rdlg{width:min(720px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border:0;border-radius:16px;padding:0;background:var(--bg);color:var(--ink);box-shadow:0 40px 80px -20px rgba(0,0,0,.5)}
+dialog.rdlg::backdrop{background:rgba(10,10,10,.6);backdrop-filter:blur(3px)}
+.r-in{padding:clamp(18px,3vw,32px)}
+.r-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:10px}
+.r-head h2{font-size:clamp(26px,3vw,34px)}
+.r-head .kick{margin-bottom:4px}
+.q-x{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);background:none;color:var(--ink);font-size:22px;line-height:1;cursor:pointer}
+#reto-form fieldset{border:0;margin:0;padding:20px 0 0}
+#reto-form legend{font-weight:900;font-size:17px;display:flex;align-items:center;gap:10px;margin-bottom:10px;padding:0}
+#reto-form legend span{width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);display:inline-grid;place-items:center;font-size:14px;flex:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{cursor:pointer}
+.chips input{position:absolute;opacity:0;width:1px;height:1px}
+.chips span{display:inline-block;border:2px solid var(--line);border-radius:999px;padding:8px 14px;font-size:15px;font-weight:700;min-height:40px}
+.chips input:checked+span{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.chips input:focus-visible+span{outline:3px solid var(--lime);outline-offset:2px}
+#reto-form textarea,#reto-form .fld input{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+#reto-form textarea:focus,#reto-form .fld input:focus{border-color:var(--ink);outline:0}
+.r-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.fld{display:grid;gap:4px;font-size:14px;font-weight:700}
+.fld i{font-weight:400;color:var(--mute)}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--mute);margin-top:16px}
+.consent input{width:20px;height:20px;flex:none;margin-top:1px;accent-color:var(--ink)}
+.r-send{margin-top:16px;border:0;cursor:pointer;font:inherit;font-weight:900;width:100%;justify-content:center;font-size:17px}
+.r-send[disabled]{opacity:.6;cursor:wait}
+.r-err{color:#b3261e;font-weight:700;font-size:15px;margin-top:12px}
+.r-ok{text-align:center;padding:20px 0 6px}
+.r-tick{width:64px;height:64px;border-radius:50%;background:var(--lime);color:var(--deep);display:grid;place-items:center;font-size:32px;font-weight:900;margin:0 auto 14px}
+.r-ok h3{font-size:26px;margin-bottom:8px}
+.r-ok p{color:var(--mute);max-width:46ch;margin:0 auto 20px}
+.r-ok .btn{cursor:pointer;font:inherit;font-weight:700;border:0}
+@media(max-width:860px){.timbal{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.tb-points,.r-grid{grid-template-columns:minmax(0,1fr)}.seal{flex-direction:column;align-items:flex-start}}
 </style>
 </head>
 <body>
 <nav><div class="in">
   <a href="/" aria-label="Inicio"><img class="logo logo-light" src="img/rc_black.png" alt="RUBIOCLOTET AI Solutions"><img class="logo logo-dark" src="img/rc_white.png" alt="RUBIOCLOTET AI Solutions"></a>
-  <div class="links"><a href="#ai">Quiénes somos</a><a href="#divisiones">Divisiones</a><a href="#departamentos">Soluciones por departamento</a><a href="#proyectos">Proyectos</a></div>
-  <a class="btn talk" href="#contacto">Hablemos</a>
+  <div class="links"><a href="#ai">Sobre AI Solutions</a><a href="#proyectos">Soluciones</a></div>
+  <a class="btn talk" href="#reto" data-open-reto>Explícanos tu reto</a>
   <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button>
 </div>
-<div class="mnav" id="mnav" hidden><a href="#ai">Quiénes somos</a><a href="#divisiones">Divisiones</a><a href="#departamentos">Soluciones por departamento</a><a href="#proyectos">Proyectos</a><a href="#contacto">Contacto</a></div>
+<div class="mnav" id="mnav" hidden><a href="#ai">Sobre AI Solutions</a><a href="#proyectos">Soluciones</a><a href="#reto" data-open-reto>Explícanos tu reto</a></div>
 </nav>
 
 <section class="band rc rc-top" id="ai"><div class="in">
@@ -215,8 +268,26 @@ footer img{height:44px;width:auto}
     </div>
     <div class="rc-intro">
       <p>La inteligencia artificial abre un escenario nuevo: desarrollar herramientas a medida es cada vez más ágil, accesible y eficiente. Hoy podemos resolver necesidades que hasta hace poco exigían inversiones y desarrollos mucho más costosos.</p>
-      <p>AI Solutions nace del conocimiento y el criterio que hemos ganado durante años trabajando junto a grandes empresas. Combinamos estrategia, creatividad y tecnología para convertir necesidades reales en soluciones que facilitan el día a día y hacen crecer el negocio.</p>
+      <p>RUBIOCLOTET AI Solutions nace del conocimiento y el criterio que hemos ganado durante años trabajando junto a grandes empresas. Combinamos estrategia, creatividad y tecnología para convertir necesidades reales en soluciones que facilitan el día a día y hacen crecer el negocio.</p>
       <a class="btn lime" href="#proyectos">Ver soluciones</a>
+    </div>
+  </div>
+
+
+  <div class="timbal" id="timbal">
+    <div class="tb-intro">
+      <p class="tb-kick">Partners estratégicos de</p>
+      <img class="tb-logo" src="img/timbal_white.png" alt="Timbal AI" width="461" height="103">
+      <h3>Soluciones a medida sobre una plataforma de IA de nivel empresa.</h3>
+      <p>Nuestras soluciones se construyen y funcionan sobre Timbal AI, la plataforma de IA para empresas creada en Barcelona y usada por compañías como Schneider Electric, Europastry o Uriach. Muchas agencias empezarán a ofrecer IA con herramientas genéricas; nosotros lo hacemos con el respaldo tecnológico, legal y de calidad de Timbal.</p>
+    </div>
+    <div class="tb-points">
+      <div><b>Datos protegidos</b>Seguridad certificada ISO 27001 y cumplimiento del RGPD y de DORA. SOC 2 Type II en curso.</div>
+      <div><b>Cada proyecto, aislado</b>Cada solución tiene su propia base de datos, su dirección web y sus accesos.</div>
+      <div><b>Hecho en Europa</b>Una plataforma europea, con sede en Barcelona y experiencia en sectores regulados.</div>
+      <div><b>Ingeniería a nuestro lado</b>Los ingenieros de Timbal construyen con nosotros y dan soporte para que todo funcione en producción.</div>
+      <div><b>Trazabilidad</b>Lo que hace cada solución queda registrado y se puede auditar.</div>
+      <div><b>Escala sin rehacer</b>Del prototipo a la solución en producción, con máquina dedicada si el volumen lo pide.</div>
     </div>
   </div>
 
@@ -225,7 +296,7 @@ footer img{height:44px;width:auto}
       <h3 class="ct">Las tres divisiones de RUBIOCLOTET</h3>
       <div class="li"><b>Marketing &amp; Communication</b>Estrategia creativa, branding, marketing, comunicación, comunidades, eventos y experiencias. Hacemos crecer las marcas.</div>
       <div class="li"><b>Eventos &amp; Activaciones de marca</b>Eventos corporativos, activaciones de marca, acciones especiales, producción de eventos, events branding, booking &amp; transfers.</div>
-      <div class="li"><b>AI Solutions</b>Consultoría en IA, asistentes inteligentes, automatización, optimización de procesos y herramientas a medida. Hacemos que las empresas funcionen mejor.</div>
+      <div class="li li-new"><b>AI Solutions <span class="new">NEW</span></b>Consultoría en IA, asistentes inteligentes, automatización, optimización de procesos y herramientas a medida. Hacemos que las empresas funcionen mejor.</div>
       <div class="motto">No cambiamos nuestra esencia. Ampliamos nuestra capacidad de resolver.</div>
     </div>
     <div class="col" id="departamentos">
@@ -279,9 +350,10 @@ footer img{height:44px;width:auto}
 
 <section class="band closing" id="contacto"><div class="in wrap">
   <div>
-    <h2>¿Un reto que creías imposible de resolver? Hablemos.</h2>
+    <h2>Frente a grandes retos, grandes soluciones. <span class="lime-t">Detecta, soluciona, comunica.</span></h2>
     <p>Partimos de cómo trabaja tu equipo para diseñar herramientas a medida que se notan en el día a día y en los resultados.</p>
-    <a class="btn lime" href="mailto:solutions@rubioclotet.com">Escríbenos</a>
+    <p class="reto-note">Explícanos cuál es tu principal reto (que no problema) y nuestro equipo te contestará con un prototipo de solución en pocas horas, sin compromiso.</p>
+    <a class="btn lime" href="#reto" data-open-reto>Explícanos tu reto</a>
   </div>
   <div class="contact">
     <img src="img/rc_white.png" alt="RUBIOCLOTET AI Solutions" style="height:64px;width:auto;margin-bottom:10px">
@@ -290,7 +362,66 @@ footer img{height:44px;width:auto}
     <span>Plaça Enric González i Tornés, 1 · 08500 Vic</span>
   </div>
 </div></section>
+
+<dialog class="rdlg" id="reto-dlg" aria-labelledby="reto-title">
+ <div class="r-in">
+  <div class="r-head">
+   <div><p class="kick">Menos de 1 minuto</p><h2 id="reto-title">Explícanos tu reto</h2></div>
+   <button type="button" class="q-x" data-close-reto aria-label="Cerrar">×</button>
+  </div>
+  <form name="reto" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" id="reto-form">
+   <input type="hidden" name="form-name" value="reto">
+   <input type="hidden" name="subject" id="r-subject" value="Nuevo reto · RUBIOCLOTET AI Solutions">
+   <p hidden><label>No rellenar: <input name="bot-field"></label></p>
+   <fieldset><legend><span>1</span>¿En qué área está el reto?</legend>
+    <div class="chips">
+     <label><input type="radio" name="Departamento" value="Dirección" required><span>Dirección</span></label>
+     <label><input type="radio" name="Departamento" value="Comercial y ventas"><span>Comercial y ventas</span></label>
+     <label><input type="radio" name="Departamento" value="Marketing y comunicación"><span>Marketing y comunicación</span></label>
+     <label><input type="radio" name="Departamento" value="Operaciones y atención al cliente"><span>Operaciones y atención al cliente</span></label>
+     <label><input type="radio" name="Departamento" value="Recursos humanos"><span>Recursos humanos</span></label>
+     <label><input type="radio" name="Departamento" value="Compras y administración"><span>Compras y administración</span></label>
+     <label><input type="radio" name="Departamento" value="Eventos"><span>Eventos</span></label>
+    </div>
+   </fieldset>
+   <fieldset><legend><span>2</span>¿Qué necesitáis conseguir?</legend>
+    <div class="chips">
+     <label><input type="radio" name="Necesidad" value="Ahorrar tiempo en tareas repetitivas" required><span>Ahorrar tiempo en tareas repetitivas</span></label>
+     <label><input type="radio" name="Necesidad" value="Tener datos para decidir"><span>Tener datos para decidir</span></label>
+     <label><input type="radio" name="Necesidad" value="Vender más o captar clientes"><span>Vender más o captar clientes</span></label>
+     <label><input type="radio" name="Necesidad" value="Mejorar la experiencia del cliente"><span>Mejorar la experiencia del cliente</span></label>
+     <label><input type="radio" name="Necesidad" value="Ordenar información y documentos"><span>Ordenar información y documentos</span></label>
+     <label><input type="radio" name="Necesidad" value="Formar o informar al equipo"><span>Formar o informar al equipo</span></label>
+    </div>
+   </fieldset>
+   <fieldset><legend><span>3</span>Tu reto, en una o dos frases</legend>
+    <textarea name="Reto" id="r-reto" rows="3" maxlength="600" required placeholder="Ej.: Queremos saber qué clientes vienen a nuestras ferias y qué les interesa, sin depender de hojas de cálculo."></textarea>
+   </fieldset>
+   <fieldset><legend><span>4</span>¿A quién respondemos?</legend>
+    <div class="r-grid">
+     <label class="fld">Nombre<input name="Nombre" id="r-nombre" autocomplete="name" required></label>
+     <label class="fld">Empresa<input name="Empresa" id="r-empresa" autocomplete="organization" required></label>
+     <label class="fld">Email<input type="email" name="Email" autocomplete="email" required></label>
+     <label class="fld"><span>Teléfono <i>(opcional)</i></span><input type="tel" name="Telefono" autocomplete="tel"></label>
+    </div>
+   </fieldset>
+   <label class="consent"><input type="checkbox" name="Consentimiento" value="Acepta" required><span>Acepto que RUBIOCLOTET use estos datos solo para responder a mi solicitud.</span></label>
+   <p class="r-err" id="r-err" role="alert" hidden>No hemos podido enviar tu reto. Inténtalo de nuevo o escríbenos a solutions@rubioclotet.com.</p>
+   <button type="submit" class="btn lime r-send" id="r-send">Enviar mi reto</button>
+  </form>
+  <div class="r-ok" id="r-ok" hidden role="status">
+   <p class="r-tick">✓</p>
+   <h3 id="r-ok-t">¡Recibido!</h3>
+   <p>Hemos recibido tu reto correctamente. Nuestro equipo lo revisará y te contestará con una propuesta de prototipo de solución en pocas horas, sin compromiso.</p>
+   <button type="button" class="btn line" data-close-reto>Cerrar</button>
+  </div>
+ </div>
+</dialog>
 <footer class="band" style="padding-top:0"><div class="in">
+  <div class="seal">
+    <img src="img/timbal_white.png" alt="Timbal AI" width="461" height="103">
+    <div><b>Partners estratégicos de Timbal AI</b><span>Nuestras soluciones tienen el respaldo tecnológico, legal y de calidad de la plataforma de IA para empresas de Timbal.</span></div>
+  </div>
   <span>RUBIOCLOTET · AI Solutions · 2026</span>
 </div></footer>
 
@@ -303,6 +434,33 @@ footer img{height:44px;width:auto}
   const setM=o=>{bg.setAttribute('aria-expanded',o);bg.setAttribute('aria-label',o?'Cerrar menú':'Abrir menú');mn.hidden=!o;};
   bg.addEventListener('click',()=>setM(mn.hidden));
   mn.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setM(false)));
+
+  const rd=document.getElementById('reto-dlg');
+  if(rd){
+    const f=document.getElementById('reto-form'),ok=document.getElementById('r-ok'),err=document.getElementById('r-err'),send=document.getElementById('r-send');
+    const openR=e=>{if(e)e.preventDefault();setM&&setM(false);rd.showModal();};
+    document.querySelectorAll('[data-open-reto]').forEach(b=>b.addEventListener('click',openR));
+    rd.querySelectorAll('[data-close-reto]').forEach(b=>b.addEventListener('click',()=>rd.close()));
+    rd.addEventListener('click',e=>{if(e.target===rd)rd.close();});
+    if(location.hash==='#reto')rd.showModal();
+    f.addEventListener('submit',async e=>{
+      e.preventDefault();err.hidden=true;
+      const d=new FormData(f);
+      document.getElementById('r-subject').value='Nuevo reto · '+(d.get('Empresa')||'')+' · '+(d.get('Departamento')||'')+' · '+(d.get('Necesidad')||'');
+      d.set('subject',document.getElementById('r-subject').value);
+      send.disabled=true;send.textContent='Enviando…';
+      try{
+        const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(d).toString()});
+        if(!r.ok)throw new Error(r.status);
+        const n=(d.get('Nombre')||'').trim().split(' ')[0];
+        document.getElementById('r-ok-t').textContent=n?'¡Recibido, '+n+'!':'¡Recibido!';
+        f.hidden=true;ok.hidden=false;f.reset();
+      }catch(x){err.hidden=false;}
+      send.disabled=false;send.textContent='Enviar mi reto';
+    });
+    rd.addEventListener('close',()=>{if(!ok.hidden){ok.hidden=true;f.hidden=false;}});
+  }
+
 
 }
 </script>
