@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Osona Events · Proposta AI Solutions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: sales landing, sober agency voice
+   IDEA a trade-fair floor turned into a live control room
+   PICTURE the real app: control panel in a browser plus the guest's phone
+   COLOUR white ground and black ink (RUBIOCLOTET), lime #c5f442 and deep green #0f3d1e for the product
+   TYPE Lato 900 display + Lato text
+   LAYOUT laptop: title left, product picture right; phone: title, picture, text */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c0d0c);--ink:light-dark(#0b0b0b,#f2f2ef);--mute:light-dark(#55585a,#a9aca8);--panel:light-dark(#f2f2f2,#171917);--line:light-dark(#d9d9d9,#2c2f2c);--lime:#c5f442;--green:#0f3d1e;--deep:#04130a;--leaf:#14833b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+section,header{scroll-margin-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Lato,'Helvetica Neue',Arial,sans-serif;overflow-x:clip}
+img,video{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3{font-weight:900;line-height:1.05;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(38px,5.2vw,68px)}
+h2{font-size:clamp(30px,3.6vw,48px)}
+h3{font-size:21px;letter-spacing:-.01em;line-height:1.2}
+p{margin:0}
+.band{padding-block:clamp(48px,6vw,96px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.lead{font-size:clamp(18px,1.6vw,21px);color:var(--mute);max-width:62ch}
+.kick{font-size:15px;font-weight:700;color:var(--mute);margin-bottom:14px}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .in{display:flex;align-items:center;gap:28px;padding:12px max(5vw,16px)}
+nav .logo{height:42px;width:auto}
+nav .links{display:flex;gap:22px;margin-left:auto;font-size:15px;font-weight:700;flex-wrap:wrap}
+nav .links a{text-decoration:none;color:var(--mute)}
+nav .links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:var(--bg);font-weight:700;text-decoration:none;padding:14px 24px;border-radius:999px;font-size:16px}
+.btn.lime{background:var(--lime);color:var(--deep)}
+.btn.line{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.burger{display:none;width:46px;height:46px;border:2px solid var(--ink);border-radius:999px;background:none;cursor:pointer;flex-direction:column;justify-content:center;align-items:center;gap:5px;padding:0}
+.burger span{display:block;width:20px;height:2px;background:var(--ink);transition:transform .2s,opacity .2s}
+.burger[aria-expanded=true] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger[aria-expanded=true] span:nth-child(2){opacity:0}
+.burger[aria-expanded=true] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mnav{display:grid;border-top:1px solid var(--line);padding:6px max(5vw,16px) 14px;background:var(--bg)}
+.mnav[hidden]{display:none}
+.mnav a{text-decoration:none;font-weight:900;font-size:20px;padding:13px 0;border-bottom:1px solid var(--line)}
+.mnav a:last-child{border-bottom:0}
+@media(min-width:861px){.mnav{display:none!important}}
+.logo-dark{display:none}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .logo-light{display:none}:root:not([data-theme=light]) .logo-dark{display:block}}
+:root[data-theme=dark] .logo-light{display:none}:root[data-theme=dark] .logo-dark{display:block}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,4vw,64px);align-items:center}
+.hero h1 span{display:block;color:var(--leaf)}
+.hero .lead{margin-top:22px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.origin{margin-top:30px;border-left:4px solid var(--lime);padding:4px 0 4px 18px;font-size:16px;color:var(--mute);max-width:56ch}
+.origin b{color:var(--ink)}
+.stage{position:relative;padding:0 0 40px 0}
+.browser{border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 30px 60px -30px rgba(4,19,10,.45),0 0 0 1px rgba(0,0,0,.08)}
+.browser .bar{height:30px;background:#eceeea;display:flex;align-items:center;gap:7px;padding:0 12px}
+.browser .bar i{width:10px;height:10px;border-radius:50%;background:#cfd3cc}
+.phone{position:absolute;right:0;bottom:0;width:24%;border-radius:30px;background:#0b1a10;padding:7px;box-shadow:0 30px 60px -20px rgba(4,19,10,.6)}
+.phone img{border-radius:24px}
+.tagdemo{position:absolute;left:12px;bottom:6px;font-size:13px;font-weight:700;color:var(--mute)}
+/* RC section */
+.rc{background:var(--panel)}
+.rc .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:end}
+.rc .top .lead{color:var(--ink)}
+.motto{background:#111;color:#fff;border-radius:6px;padding:26px 28px;font-size:clamp(20px,2vw,26px);font-weight:900;line-height:1.25}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:20px 22px}
+.card h3{font-size:17px;text-transform:uppercase;letter-spacing:.02em;margin-bottom:8px}
+.card p{font-size:16px;color:var(--mute)}
+.card.dark{background:#111;border-color:#111;color:#fff}
+.card.dark p{color:#cfcfcf}
+.sub{display:flex;justify-content:space-between;align-items:baseline;gap:20px;margin:56px 0 18px;flex-wrap:wrap}
+.sub h3{font-size:24px}
+.sub p{color:var(--mute);font-size:16px;max-width:52ch}
+.projects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.projects figure{margin:0;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:20px 20px 16px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.projects img{max-height:340px;width:auto}
+.projects figcaption{font-weight:900;font-size:15px;text-transform:uppercase;letter-spacing:.04em}
+.quote{margin-top:56px;font-size:clamp(24px,2.6vw,34px);font-weight:900;line-height:1.2;max-width:30ch}
+/* RC compact */
+.rc-top{padding-top:clamp(36px,4vw,64px)}
+.rc-head{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,64px);align-items:end}
+.rc-logo{width:min(100%,420px);height:auto;margin-bottom:26px}
+.rc-title{font-size:clamp(30px,3.4vw,46px)}
+.rc-intro{display:grid;gap:12px;font-size:17px}
+.rc-intro .btn{justify-self:start;margin-top:8px}
+.rc-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px);margin-top:clamp(32px,4vw,52px)}
+.col{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:20px 22px;display:grid;gap:10px;align-content:start}
+.ct{font-size:18px;text-transform:uppercase;letter-spacing:.02em}
+.cn{font-size:15px;color:var(--mute)}
+.li{font-size:15px;color:var(--mute);line-height:1.45;border-top:1px solid var(--line);padding-top:9px}
+.li b{display:block;color:var(--ink);font-size:15.5px}
+.col .motto{font-size:19px;padding:18px 20px;margin-top:4px}
+.col .card.dark{padding:16px 18px;margin-top:4px}
+.col .card.dark h3{font-size:15px}
+.col .card.dark p{font-size:15px}
+.rc-proj{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(20px,3vw,44px);align-items:center;margin-top:clamp(20px,3vw,32px)}
+.rc-proj .quote{margin-top:18px;font-size:clamp(22px,2.2vw,30px)}
+.rc-proj .projects figure{padding:14px 14px 12px}
+.rc-proj .projects img{max-height:250px}
+/* problem */
+.prob{background:var(--deep);color:#f2f5ee}
+.prob .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,4vw,64px)}
+.prob .qs{font-size:clamp(28px,3.2vw,42px);font-weight:900;line-height:1.15;color:rgba(242,245,238,.45)}
+.prob .qs b{display:block;color:var(--lime);margin-top:14px}
+.pains{display:grid;gap:12px}
+.pain{border:1px solid rgba(197,244,66,.25);border-radius:6px;padding:18px 20px}
+.pain h3{font-size:18px;color:#fff;margin-bottom:6px}
+.pain p{color:rgba(242,245,238,.72);font-size:16px}
+/* solution phases */
+.phases{display:grid;gap:clamp(36px,5vw,72px);margin-top:44px}
+.ph{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
+.ph:nth-child(even) .txt{order:2}
+.ph .n{font-size:15px;font-weight:900;color:var(--leaf);margin-bottom:10px}
+.ph h3{font-size:clamp(24px,2.4vw,32px);margin-bottom:14px}
+.ph ul{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.ph li{padding-left:28px;position:relative;font-size:16px}
+.ph li::before{content:'';position:absolute;left:0;top:5px;width:16px;height:16px;border-radius:50%;background:var(--lime);box-shadow:inset 0 0 0 4px var(--lime),inset 0 0 0 16px var(--green)}
+.shot{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#f6f8f1;box-shadow:0 24px 50px -30px rgba(4,19,10,.4)}
+.shot.tall{width:min(100%,440px);justify-self:center}
+/* solution tabs */
+.tabs3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:36px 0 28px}
+.tab3{font:inherit;text-align:left;border:2px solid var(--ink);background:none;color:var(--ink);border-radius:10px;padding:16px 20px;cursor:pointer;display:grid;gap:4px;min-height:44px}
+.tab3 span{font-weight:900;font-size:clamp(20px,2vw,26px);letter-spacing:-.01em}
+.tab3 small{font-size:15px;color:var(--mute)}
+.tab3[aria-selected=true]{background:var(--deep);border-color:var(--deep);color:#fff}
+.tab3[aria-selected=true] small{color:var(--lime)}
+.pane[hidden]{display:none}
+.pane-top{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(22px,3vw,44px);align-items:start;background:var(--panel);border-radius:14px;padding:clamp(16px,2vw,28px)}
+.pane video{width:100%;border-radius:10px;background:#000;aspect-ratio:16/9}
+.pane-top h3{font-size:clamp(22px,2.2vw,28px);margin-bottom:8px}
+.pane .role{color:var(--mute);margin-bottom:16px}
+.pane-top ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.pane-top li{border-top:1px solid var(--line);padding-top:10px;font-size:16px}
+.pane-top li b{display:block;font-size:17px}
+.phones{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:44px}
+.phones figure{margin:0;display:grid;gap:14px;align-content:start}
+.ph-frame{background:#0b1a10;border-radius:30px;padding:7px;box-shadow:0 24px 50px -28px rgba(4,19,10,.55)}
+.ph-frame img{border-radius:24px}
+.phones figcaption{font-size:16px;color:var(--mute)}
+.phones figcaption b{display:block;color:var(--ink);font-size:18px;margin-bottom:2px}
+/* benefits */
+.ben{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:40px}
+.ben .card{border-top:4px solid var(--lime)}
+.ben .card h3{text-transform:none;font-size:20px;letter-spacing:-.01em}
+.ben ul{margin:10px 0 0;padding-left:18px;color:var(--mute);font-size:16px;display:grid;gap:6px}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin-top:40px;border-top:2px solid var(--ink)}
+.step{padding:22px 18px 0 0}
+.step .k{font-weight:900;font-size:40px;line-height:1;color:var(--leaf)}
+.step h3{margin:12px 0 8px;font-size:19px}
+.step p{font-size:16px;color:var(--mute)}
+.step.now .k{color:var(--ink)}
+.step .badge.next{background:var(--ink);color:var(--bg)}
+.step .badge{display:inline-block;margin-top:10px;background:var(--lime);color:var(--deep);font-size:13px;font-weight:900;padding:4px 10px;border-radius:999px}
+/* close */
+@media(max-width:1100px) and (min-width:861px){.rc-cols{grid-template-columns:repeat(2,minmax(0,1fr))}.rc-cols .col:last-child{grid-column:1/-1}}
+@media(max-width:980px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.ben{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr));border-top:0}.step{border-top:2px solid var(--ink);padding-bottom:22px}}
+@media(max-width:860px){.talk{display:none}.burger{display:flex}.rc-head,.rc-proj{grid-template-columns:minmax(0,1fr)}.rc-cols{grid-template-columns:minmax(0,1fr)}nav .links{display:none}nav .in{justify-content:space-between}.hero,.rc .top,.prob .wrap,.ph,.pane-top{grid-template-columns:minmax(0,1fr)}.phones{grid-template-columns:repeat(2,minmax(0,1fr))}.ph:nth-child(even) .txt{order:0}.grid3,.projects{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.tabs3{grid-template-columns:minmax(0,1fr)}.tab3{padding:12px 16px}body{font-size:16px}.grid3,.grid2,.grid4,.projects,.ben,.steps{grid-template-columns:minmax(0,1fr)}.phone{width:32%}.projects img{max-height:300px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.proj-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.pcard{margin:0;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:20px 18px 18px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.pcard .shotlink{display:block;border-radius:22px;transition:transform .2s}
+.pcard a.shotlink:hover{transform:translateY(-4px)}
+.pcard img{max-height:270px;width:auto}
+.pcard figcaption{font-weight:900;font-size:15px;text-transform:uppercase;letter-spacing:.04em}
+.pcard .btn{font-size:14px;padding:11px 16px;justify-content:center}
+.pcard .btn[aria-disabled=true]{background:none;color:var(--mute);box-shadow:inset 0 0 0 2px var(--line);cursor:default}
+.soon{font-size:13px;color:var(--mute);margin-top:-4px}
+.back{font-size:15px;font-weight:700;text-decoration:none;color:var(--mute);white-space:nowrap}
+.back:hover{color:var(--ink)}
+@media(max-width:860px){.proj-cards{grid-template-columns:repeat(3,minmax(0,1fr))}.pcard img{max-height:220px}}
+@media(max-width:560px){.proj-cards{grid-template-columns:minmax(0,1fr)}.pcard img{max-height:300px}}
+
+/* ===== Presupuesto ===== */
+.step .openq{margin-top:12px;border:0;cursor:pointer;font:inherit;font-weight:900;font-size:15px;padding:10px 18px}
+dialog.qdlg{width:min(1040px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border:0;border-radius:16px;padding:0;background:var(--bg);color:var(--ink);box-shadow:0 40px 80px -20px rgba(0,0,0,.5)}
+dialog.qdlg::backdrop{background:rgba(4,19,10,.6);backdrop-filter:blur(3px)}
+.q-in{padding:clamp(18px,3vw,36px)}
+.q-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:22px}
+.q-head h2{font-size:clamp(26px,3vw,38px)}
+.q-head .kick{margin-bottom:6px}
+.q-x{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);background:none;color:var(--ink);font-size:22px;line-height:1;cursor:pointer}
+.q-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.q-card.q-use{margin-top:14px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(18px,3vw,40px);padding:clamp(18px,2.6vw,28px)}
+.use-l{display:flex;flex-direction:column;gap:10px}
+.use-r{border-left:1px solid rgba(242,245,238,.18);padding-left:clamp(18px,3vw,40px)}
+.q-use .rng{margin-top:14px}
+.q-use .rng label{color:#f2f5ee}
+.q-use .rng output{color:var(--lime)}
+.q-use .rng input{accent-color:var(--lime)}
+.use-tot{margin-top:22px;padding-top:18px;border-top:1px solid rgba(242,245,238,.18)}
+.q-use .total .big{color:#fff}
+.q-use .brk td{border-top-color:rgba(242,245,238,.18);color:#f2f5ee}
+.q-use .brk td:last-child{color:var(--lime)}
+.q-card{border:1px solid var(--line);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:10px;background:var(--bg)}
+.q-card.dark{background:var(--deep);border-color:var(--deep);color:#f2f5ee}
+.q-card .n{font-size:13px;font-weight:900;color:var(--leaf);text-transform:uppercase;letter-spacing:.06em}
+.q-card.dark .n{color:var(--lime)}
+.q-card h3{font-size:20px}
+.price{font-size:clamp(30px,3.2vw,40px);font-weight:900;letter-spacing:-.02em;line-height:1.1}
+.price small{display:block;margin-top:4px}
+.price small{font-size:15px;font-weight:700;letter-spacing:0;color:var(--mute)}
+.q-card.dark .price small,.q-card.dark .muted{color:rgba(242,245,238,.7)}
+.muted{color:var(--mute);font-size:15px}
+.q-card ul{margin:0;padding-left:18px;font-size:15px;display:grid;gap:4px}
+.when{margin-top:auto;font-size:13px;font-weight:900;background:var(--panel);border-radius:999px;padding:6px 12px;align-self:flex-start}
+.q-card.dark .when{background:rgba(197,244,66,.15);color:var(--lime)}
+.seg{display:inline-flex;border:2px solid var(--ink);border-radius:999px;padding:3px;gap:2px;align-self:flex-start}
+.seg button{font:inherit;font-weight:900;font-size:14px;border:0;background:none;color:var(--ink);padding:7px 14px;border-radius:999px;cursor:pointer;min-height:36px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.save{font-size:13px;font-weight:900;color:var(--leaf)}
+.tiers{width:100%;border-collapse:collapse;font-size:15px}
+.tiers td{padding:6px 0;border-top:1px solid rgba(242,245,238,.18)}
+.tiers td:last-child{text-align:right;font-weight:900;white-space:nowrap;color:var(--lime)}
+.calc{margin-top:22px;border:1px solid var(--line);border-radius:12px;padding:clamp(16px,2.4vw,26px);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(18px,3vw,36px);background:var(--panel)}
+.calc h3{font-size:20px;margin-bottom:6px}
+.rng{display:grid;gap:6px;margin-top:16px}
+.rng label{display:flex;justify-content:space-between;font-weight:700;font-size:15px}
+.rng output{font-weight:900;font-variant-numeric:tabular-nums}
+.rng input{width:100%;accent-color:var(--leaf);height:28px}
+.total{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:4px}
+.total .big{font-size:clamp(36px,4vw,52px);font-weight:900;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+.brk{width:100%;border-collapse:collapse;font-size:15px;margin-top:12px}
+.brk td{padding:7px 0;border-top:1px solid var(--line)}
+.brk td:last-child{text-align:right;font-weight:900;white-space:nowrap;font-variant-numeric:tabular-nums}
+.year{margin-top:22px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.year div{padding:16px 18px;border-right:1px solid var(--line)}
+.year div:last-child{border-right:0;background:var(--deep);color:#fff}
+.year b{display:block;font-size:22px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.year span{font-size:13px;color:var(--mute)}
+.year div:last-child span{color:rgba(255,255,255,.7)}
+.bill-t{font-size:20px;margin-top:26px}
+.bill{margin-top:12px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.bill div{border-left:4px solid var(--lime);padding:4px 0 4px 14px;font-size:15px}
+.bill b{display:block;font-size:16px}
+.q-foot{margin-top:22px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
+@media(max-width:860px){.q-cards,.q-card.q-use{grid-template-columns:minmax(0,1fr)}.use-r{border-left:0;padding-left:0;border-top:1px solid rgba(242,245,238,.18);padding-top:18px}.year{grid-template-columns:repeat(2,minmax(0,1fr))}.year div:nth-child(2){border-right:0}.year div{border-bottom:1px solid var(--line)}.bill{grid-template-columns:minmax(0,1fr)}}
+.mnav a.mnav-q{justify-self:start;margin-top:14px;background:var(--lime);color:var(--deep);border:0;border-radius:999px;padding:12px 26px}
+.btn.lime.talk{color:var(--deep)}
+.subnav{position:absolute;left:0;right:0;top:100%;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 96%,transparent);backdrop-filter:blur(8px);animation:snIn .2s ease}
+@keyframes snIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.sn-in{max-width:1240px;margin:0 auto;padding:8px max(5vw,16px);display:flex;align-items:center;gap:20px}
+.sn-k{font-size:14px;font-weight:700;color:var(--mute);white-space:nowrap}
+.sn-tabs{display:flex;gap:8px;flex:1}
+.sn-t{font:inherit;font-weight:800;font-size:15px;border:2px solid var(--ink);background:none;color:var(--ink);border-radius:999px;padding:8px 18px;cursor:pointer;min-height:40px}
+.sn-t[aria-selected=true]{background:var(--deep);border-color:var(--deep);color:#fff}
+@media(max-width:560px){.sn-k{display:none}.sn-tabs{gap:6px}.sn-t{flex:1;padding:8px 6px;font-size:14px}}
+.browser .bar span{margin-left:10px;font-size:12px;color:#55585a;background:#fff;border-radius:6px;padding:2px 10px}
+.tabs3.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ben.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:860px){.ben.three{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.tabs3.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<nav><div class="in">
+  <a href="/" aria-label="Tornar a RUBIOCLOTET AI Solutions"><img class="logo logo-light" src="/img/rc_black.png" alt="RUBIOCLOTET AI Solutions"><img class="logo logo-dark" src="/img/rc_white.png" alt="RUBIOCLOTET AI Solutions"></a>
+  <div class="links"><a href="#propuesta">Proposta</a><a href="#repte">El repte</a><a href="#solucio">La solució</a><a href="#valor">Què aporta</a><a class="back" href="/">← AI Solutions</a></div>
+  <a class="btn lime talk" href="#contacto">Contacte</a>
+  <button class="burger" id="burger" aria-label="Obrir menú" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button>
+</div>
+<div class="mnav" id="mnav" hidden><a href="#propuesta">Proposta</a><a href="#repte">El repte</a><a href="#solucio">La solució</a><a href="#valor">Què aporta</a><a href="/">← RUBIOCLOTET AI Solutions</a><a href="#contacto" class="mnav-q">Contacte</a></div>
+<div class="subnav" id="subnav" hidden><div class="sn-in">
+  <span class="sn-k">La solució</span>
+  <div class="sn-tabs" role="tablist" aria-label="Canviar de perfil">
+    <button type="button" class="sn-t" data-tab="t-emp" aria-selected="true">Empresa</button>
+    <button type="button" class="sn-t" data-tab="t-pro" aria-selected="false">Proveïdor</button>
+  </div>
+</div></div>
+</nav>
+
+<header class="band" id="propuesta"><div class="in hero">
+  <div>
+    <p class="kick">Osona Turisme · Osona Events</p>
+    <h1>El primer booking d’esdeveniments corporatius <span>de Catalunya</span></h1>
+    <p class="lead">Osona Events connecta les empreses que organitzen esdeveniments corporatius amb proveïdors verificats d’Osona: espais, allotjament, gastronomia, activitats i serveis, a menys d’una hora de Barcelona.</p>
+    <div class="cta"><a class="btn lime" href="#solucio">Veure la plataforma en funcionament</a></div>
+    <p class="origin"><b>On l’esdeveniment corporatiu retroba el territori.</b> Impulsada per Osona Turisme, la plataforma reuneix en un sol lloc espais singulars, gastronomia de territori i proveïdors amb segell de verificat, perquè empreses i proveïdors parlin directament.</p>
+  </div>
+  <div class="stage">
+    <div class="browser"><div class="bar"><i></i><i></i><i></i><span>osonaevents.cat · Cerca proveïdors</span></div><img src="img/hero_dash.jpg" alt="Cercador de proveïdors d’Osona Events amb els resultats d’una cerca" width="1400" height="855"></div>
+    <div class="phone"><img src="img/hero_phone.jpg" alt="Fitxa d’un proveïdor verificat al mòbil" width="560" height="1211"></div>
+    <span class="tagdemo">Web real · dades de demostració</span>
+  </div>
+</div></header>
+
+<section class="band prob" id="repte"><div class="in wrap">
+  <div>
+    <p class="kick" style="color:var(--lime)">El repte</p>
+    <p class="qs">On el fem?<br>Qui ens ho resol?<br>Ens hi podem refiar?<b>Fins ara, l’oferta d’Osona per a esdeveniments era dispersa.</b></p>
+  </div>
+  <div class="pains">
+    <div class="pain"><h3>Cada proveïdor, en un lloc diferent</h3><p>Espais, càtering, activitats i transport, cadascun amb la seva web i el seu contacte. Muntar un esdeveniment vol dir anar-los trobant un a un.</p></div>
+    <div class="pain"><h3>Costa saber de qui refiar-se</h3><p>Sense una revisió prèvia, cada empresa ha de comprovar pel seu compte la informació i la documentació de cada proveïdor.</p></div>
+    <div class="pain"><h3>Pressupostos que no es poden comparar</h3><p>Correus, trucades i documents en formats diferents, difícils de seguir i de posar un al costat de l’altre.</p></div>
+    <div class="pain"><h3>El talent local no sempre arriba</h3><p>Molts proveïdors de la comarca no tenen un aparador davant les empreses que busquen on fer el seu proper esdeveniment.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="solucio"><div class="in">
+  <p class="kick">La solució</p>
+  <h2>Dos perfils, una mateixa plataforma.</h2>
+  <p class="lead" style="margin-top:16px">Les empreses hi preparen els seus esdeveniments i els proveïdors hi mostren el que fan. Parlen directament, sense intermediaris, des de l’ordinador o des del mòbil.</p>
+  <div class="tabs3 two" role="tablist">
+    <button class="tab3" role="tab" id="t-emp" aria-controls="p-emp" aria-selected="true"><span>Empresa</span><small>Crea, cerca, compara i demana pressupost</small></button>
+    <button class="tab3" role="tab" id="t-pro" aria-controls="p-pro" aria-selected="false"><span>Proveïdor</span><small>Mostra’t, rep sol·licituds i crea esdeveniments</small></button>
+  </div>
+
+  <div class="pane" id="p-emp" role="tabpanel" aria-labelledby="t-emp">
+    <div class="pane-top"><video controls preload="metadata" playsinline poster="img/poster_empreses.jpg" src="videos/osona_events_empreses.mp4"></video>
+    <div><h3>Per a les empreses</h3><p class="role">Tot el que cal per organitzar un esdeveniment a Osona, en un sol lloc.</p><ul><li><b>Creeu</b>L’esdeveniment amb data, persones, pressupost i serveis.</li><li><b>Cerqueu</b>Proveïdors verificats amb filtres per dades reals.</li><li><b>Compareu</b>Fitxes amb fotos, portfoli i ressenyes.</li><li><b>Demaneu</b>Pressupost en un clic i conversa privada.</li><li><b>Valoreu</b>La col·laboració, un cop feta.</li></ul></div></div>
+    <div class="phases">
+      <div class="ph"><div class="txt"><p class="n">Pas 1 · Esdeveniment</p><h3>Tot comença pel vostre esdeveniment.</h3><p>Deseu-ne les dades bàsiques i continueu quan vulgueu. Els mateixos criteris serveixen per cercar proveïdors.</p><ul><li>Nom, format, data, persones i municipi</li><li>Pressupost orientatiu, mínim i màxim</li><li>Serveis que necessiteu, per categories</li><li>Estats: esborrany, en preparació, finalitzat</li></ul></div><img class="shot" src="img/e1_esdeveniment.jpg" alt="Formulari per crear un esdeveniment" width="1200" height="969" loading="lazy"></div>
+      <div class="ph"><div class="txt"><p class="n">Pas 2 · Cerca</p><h3>Proveïdors verificats d’Osona.</h3><p>Filtreu per dades reals. La disponibilitat i el pressupost els confirma cada proveïdor.</p><ul><li>Filtres per servei, municipi, format i persones</li><li>Requisits de cada sector: espai exterior, llum natural, menú vegà, muntatge de sala…</li><li>Deseu proveïdors a preferits o al vostre esdeveniment</li></ul></div><img class="shot" src="img/e2_cerca.jpg" alt="Resultats del cercador de proveïdors" width="1200" height="900" loading="lazy"></div>
+      <div class="ph"><div class="txt"><p class="n">Pas 3 · Portfoli</p><h3>Casos reals, abans de decidir.</h3><p>Cada fitxa mostra fotos, serveis, formats i els esdeveniments que el proveïdor ja ha fet.</p><ul><li>Portfoli amb data, persones i serveis de cada cas</li><li>Fotos i enllaç al vídeo de l’esdeveniment</li><li>Ressenyes de col·laboracions confirmades</li></ul></div><img class="shot" src="img/e3_portfoli.jpg" alt="Detall d’un cas del portfoli d’un proveïdor" width="1200" height="829" loading="lazy"></div>
+      <div class="ph"><div class="txt"><p class="n">Pas 4 · Pressupost</p><h3>Demaneu pressupost en un clic.</h3><p>La petició arriba al proveïdor amb totes les dades de l’esdeveniment i la conversa continua en privat.</p><ul><li>Pressupost per conceptes, amb base, IVA i total</li><li>Fins a 5 fitxers adjunts de 10 MB</li><li>Versió per imprimir o desar en PDF</li></ul></div><img class="shot" src="img/e4_pressupost.jpg" alt="Conversa privada amb un pressupost detallat" width="1200" height="772" loading="lazy"></div>
+      <div class="ph"><div class="txt"><p class="n">Pas 5 · Valoració</p><h3>I la vostra experiència compta.</h3><p>Quan l’esdeveniment s’ha fet, totes dues parts confirmen la col·laboració i l’empresa hi pot deixar una ressenya.</p><ul><li>Confirmació per part de l’empresa i del proveïdor</li><li>Ressenya pública a la fitxa del proveïdor</li><li>El proveïdor hi pot respondre</li></ul></div><img class="shot tall" src="img/e5_valoracio.jpg" alt="Col·laboració confirmada i ressenya al mòbil" width="700" height="1229" loading="lazy"></div>
+    </div>
+    <div class="phones">
+      <figure><div class="ph-frame"><img src="img/c1_esdeveniment.jpg" alt="Esdeveniment al mòbil" width="480" height="1038" loading="lazy"></div><figcaption><b>Sempre a sobre</b>El vostre esdeveniment i la selecció de proveïdors, també al mòbil.</figcaption></figure>
+      <figure><div class="ph-frame"><img src="img/c2_fitxa.jpg" alt="Fitxa d’un proveïdor al mòbil" width="480" height="1038" loading="lazy"></div><figcaption><b>Fitxa verificada</b>Fotos, serveis i segell de verificat de cada proveïdor.</figcaption></figure>
+      <figure><div class="ph-frame"><img src="img/c3_peticio.jpg" alt="Petició de pressupost al mòbil" width="480" height="1038" loading="lazy"></div><figcaption><b>Petició directa</b>Trieu l’esdeveniment, expliqueu què necessiteu i envieu.</figcaption></figure>
+      <figure><div class="ph-frame"><img src="img/c4_ressenyes.jpg" alt="Portfoli i ressenyes al mòbil" width="480" height="1038" loading="lazy"></div><figcaption><b>Portfoli i ressenyes</b>Casos reals i opinions de col·laboracions confirmades.</figcaption></figure>
+    </div>
+  </div>
+
+  <div class="pane" id="p-pro" role="tabpanel" aria-labelledby="t-pro" hidden>
+    <div class="pane-top"><video controls preload="none" playsinline poster="img/poster_proveidors.jpg" src="videos/osona_events_proveidors.mp4"></video>
+    <div><h3>Per als proveïdors</h3><p class="role">Un aparador davant les empreses que organitzen esdeveniments.</p><ul><li><b>Fitxa</b>Per blocs, adaptada al vostre sector.</li><li><b>Verificació</b>Un segell que dona confiança.</li><li><b>Peticions</b>Amb totes les dades, i pressupost en un minut.</li><li><b>Portfoli</b>Els vostres casos d’èxit, a l’aparador.</li><li><b>Resultats</b>Visites, preferits, peticions i ressenyes.</li></ul></div></div>
+    <div class="phases">
+      <div class="ph"><div class="txt"><p class="n">Pas 1 · Fitxa</p><h3>La vostra fitxa, bloc a bloc.</h3><p>La fitxa s’adapta al vostre sector i es completa per blocs, al vostre ritme.</p><ul><li>Contacte, dades fiscals i informació del servei</li><li>Categories, formats d’esdeveniment i capacitats</li><li>Fotos, catàleg i certificats</li></ul></div><img class="shot" src="img/p1_fitxa.jpg" alt="Editor de la fitxa del proveïdor" width="1200" height="842" loading="lazy"></div>
+      <div class="ph"><div class="txt"><p class="n">Pas 2 · Verificació</p><h3>Un segell que dona confiança.</h3><p>Envieu la fitxa a revisió i l’equip d’Osona Events comprova la informació i la documentació que es demana al vostre sector.</p><ul><li>Esborrany, en revisió i verificat</li><li>Si l’editeu, la versió aprovada continua publicada</li><li>El segell es veu a la fitxa i al cercador</li></ul></div><img class="shot" src="img/p2_verificacio.jpg" alt="Fitxa pública d’un proveïdor verificat" width="1200" height="848" loading="lazy"></div>
+      <div class="ph"><div class="txt"><p class="n">Pas 3 · Peticions</p><h3>Les peticions us arriben directes.</h3><p>Cada petició porta les dades de l’esdeveniment: persones, municipi, format, dates, pressupost i serveis.</p><ul><li>Pressupost per conceptes, amb base, IVA i total calculats sols</li><li>Validesa i condicions</li><li>Conversa privada amb l’empresa, amb adjunts</li></ul></div><img class="shot" src="img/p3_peticions.jpg" alt="Preparació d’un pressupost complet" width="1200" height="751" loading="lazy"></div>
+      <div class="ph"><div class="txt"><p class="n">Pas 4 · Portfoli</p><h3>Els vostres casos d’èxit, a l’aparador.</h3><p>Pugeu els esdeveniments que heu fet perquè les empreses vegin de què sou capaços.</p><ul><li>Fotos de cada esdeveniment</li><li>Serveis, data i nombre de persones</li><li>Enllaç al vídeo del cas</li></ul></div><img class="shot" src="img/p4_portfoli.jpg" alt="Editor del portfoli del proveïdor" width="1200" height="842" loading="lazy"></div>
+      <div class="ph"><div class="txt"><p class="n">Pas 5 · Resultats</p><h3>Sabeu què funciona.</h3><p>Comptadors reals de la vostra fitxa, per saber com us troben les empreses.</p><ul><li>Visites, preferits, peticions i ressenyes</li><li>Evolució a 7, 30 i 90 dies</li><li>Resposta pública a cada ressenya</li></ul></div><img class="shot" src="img/p5_resultats.jpg" alt="Estadístiques de la fitxa del proveïdor" width="1200" height="879" loading="lazy"></div>
+    </div>
+    <div class="phones">
+      <figure><div class="ph-frame"><img src="img/v1_verificat.jpg" alt="Perfil verificat al mòbil" width="480" height="1038" loading="lazy"></div><figcaption><b>Perfil verificat</b>L’estat de la fitxa sempre a la vista.</figcaption></figure>
+      <figure><div class="ph-frame"><img src="img/v2_peticio.jpg" alt="Petició rebuda al mòbil" width="480" height="1038" loading="lazy"></div><figcaption><b>Nova petició</b>Totes les dades de l’esdeveniment, des del mòbil.</figcaption></figure>
+      <figure><div class="ph-frame"><img src="img/v3_portfoli.jpg" alt="Cas del portfoli al mòbil" width="480" height="1038" loading="lazy"></div><figcaption><b>Portfoli</b>Així veuen les empreses els vostres casos d’èxit.</figcaption></figure>
+      <figure><div class="ph-frame"><img src="img/v4_ressenyes.jpg" alt="Ressenyes al mòbil" width="480" height="1038" loading="lazy"></div><figcaption><b>Ressenyes</b>Opinions de col·laboracions confirmades, amb resposta.</figcaption></figure>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="valor"><div class="in">
+  <p class="kick">Què aporta</p>
+  <h2>Un valor que cada part pot veure.</h2>
+  <div class="ben three">
+    <div class="card"><h3>Empreses</h3><ul><li>Un cercador de proveïdors verificats d’Osona, amb filtres per servei, municipi i capacitat</li><li>Pressupostos detallats per conceptes, fàcils de comparar</li><li>Portfolis i ressenyes reals abans de decidir</li><li>Tot l’esdeveniment en un sol lloc, també des del mòbil</li></ul></div>
+    <div class="card"><h3>Proveïdors</h3><ul><li>Un aparador davant les empreses que organitzen esdeveniments</li><li>Peticions que arriben amb totes les dades de l’esdeveniment</li><li>Pressupostos per conceptes, preparats en un minut</li><li>Estadístiques reals de visites, peticions i ressenyes</li></ul></div>
+    <div class="card"><h3>Osona Turisme</h3><ul><li>Revisió i verificació de les fitxes</li><li>Visió de peticions, converses i ressenyes</li><li>Blog i proveïdors destacats</li></ul></div>
+  </div>
+</div></section>
+
+<!-- SITE-FOOTER:START -->
+<!-- Footer común de aisolutions.rubioclotet.com.
+     Se edita SOLO aquí y se copia a todas las páginas con: python3 scripts/sync-footer.py -->
+<style>
+.sitefoot{background:#111;color:#fff;padding:clamp(48px,6vw,88px) max(5vw,16px) clamp(28px,3vw,40px)}
+.sf-in{max-width:1240px;margin:0 auto}
+.sf-main{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,4vw,64px);align-items:end}
+.sitefoot h2{font-size:clamp(32px,4vw,54px);font-weight:900;line-height:1.05;letter-spacing:-.02em;margin:0;color:#fff}
+.sf-lime{color:var(--lime);display:block}
+.sitefoot p{color:#cfcfcf;margin:16px 0 0;max-width:54ch}
+.sitefoot .sf-note{font-size:16px;border-left:3px solid var(--lime);padding-left:12px;color:#e8e8e8}
+.sitefoot .sf-cta{margin-top:26px}
+.sf-contact{border-top:1px solid #333;padding-top:20px;display:grid;gap:8px;font-size:16px;color:#e8e8e8}
+.sf-contact img{height:64px;width:auto;margin-bottom:10px}
+.sf-contact a{color:inherit;text-decoration:none}
+.sf-contact a:hover{color:var(--lime)}
+.sf-partner{margin-top:clamp(36px,5vw,56px);display:flex;align-items:center;gap:24px;border:1px solid #333;border-radius:12px;padding:20px 24px}
+.sf-partner img{width:130px;height:auto;flex:none}
+.sf-partner b{display:block;color:#fff;font-size:16px}
+.sf-partner span{font-size:15px;color:#a8a8a8}
+@media(max-width:860px){.sf-main{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.sf-partner{flex-direction:column;align-items:flex-start}.r-grid{grid-template-columns:minmax(0,1fr)}}
+/* ===== Reto form ===== */
+dialog.rdlg{width:min(720px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border:0;border-radius:16px;padding:0;background:var(--bg);color:var(--ink);box-shadow:0 40px 80px -20px rgba(0,0,0,.5)}
+dialog.rdlg::backdrop{background:rgba(10,10,10,.6);backdrop-filter:blur(3px)}
+.r-in{padding:clamp(18px,3vw,32px)}
+.r-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:10px}
+.r-head h2{font-size:clamp(26px,3vw,34px)}
+.r-head .kick{margin-bottom:4px}
+.r-x{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);background:none;color:var(--ink);font-size:22px;line-height:1;cursor:pointer}
+#reto-form fieldset{border:0;margin:0;padding:20px 0 0}
+#reto-form legend{font-weight:900;font-size:17px;display:flex;align-items:center;gap:10px;margin-bottom:10px;padding:0}
+#reto-form legend span{width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);display:inline-grid;place-items:center;font-size:14px;flex:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+#reto-form .otro{margin-top:10px;width:100%;font:inherit;font-size:16px;padding:11px 12px;border:2px solid var(--ink);border-radius:8px;background:var(--bg);color:var(--ink)}
+.chips label{cursor:pointer}
+.chips input{position:absolute;opacity:0;width:1px;height:1px}
+.chips span{display:inline-block;border:2px solid var(--line);border-radius:999px;padding:8px 14px;font-size:15px;font-weight:700;min-height:40px}
+.chips input:checked+span{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.chips input:focus-visible+span{outline:3px solid var(--lime);outline-offset:2px}
+#reto-form textarea,#reto-form .fld input{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+#reto-form textarea:focus,#reto-form .fld input:focus{border-color:var(--ink);outline:0}
+.r-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.fld{display:grid;gap:4px;font-size:14px;font-weight:700}
+.fld i{font-weight:400;color:var(--mute)}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--mute);margin-top:16px}
+.consent input{width:20px;height:20px;flex:none;margin-top:1px;accent-color:var(--ink)}
+.r-send{margin-top:16px;border:0;cursor:pointer;font:inherit;font-weight:900;width:100%;justify-content:center;font-size:17px}
+.r-send[disabled]{opacity:.6;cursor:wait}
+.r-err{color:#b3261e;font-weight:700;font-size:15px;margin-top:12px}
+.r-ok{text-align:center;padding:20px 0 6px}
+.r-tick{width:64px;height:64px;border-radius:50%;background:var(--lime);color:var(--deep);display:grid;place-items:center;font-size:32px;font-weight:900;margin:0 auto 14px}
+.r-ok h3{font-size:26px;margin-bottom:8px}
+.r-ok p{color:var(--mute);max-width:46ch;margin:0 auto 20px}
+.r-ok .btn{cursor:pointer;font:inherit;font-weight:700;border:0}
+</style>
+<footer class="sitefoot" id="contacto"><div class="sf-in">
+  <div class="sf-main">
+    <div>
+      <h2>Frente a grandes retos, grandes soluciones. <span class="sf-lime">Detecta, soluciona, comunica.</span></h2>
+      <p>Partimos de cómo trabaja tu equipo para diseñar herramientas a medida que se notan en el día a día y en los resultados.</p>
+      <p class="sf-note">Explícanos cuál es tu principal reto (que no problema) y nuestro equipo te contestará con un prototipo de solución en pocas horas, sin compromiso.</p>
+      <a class="btn lime sf-cta" href="#reto" data-open-reto>Explícanos tu reto</a>
+    </div>
+    <div class="sf-contact">
+      <img src="/img/rc_white.png" alt="RUBIOCLOTET AI Solutions" width="900" height="263">
+      <a href="mailto:digital@rubioclotet.com">digital@rubioclotet.com</a>
+      <a href="tel:+34620420917">+34 620 420 917</a>
+      <span>Plaça Enric González i Tornés, 1 · 08500 Vic</span>
+    </div>
+  </div>
+  <div class="sf-partner">
+    <img src="/img/timbal_white.png" alt="Timbal AI" width="461" height="103">
+    <div><b>Partners estratégicos de Timbal AI</b><span>Nuestras soluciones tienen el respaldo tecnológico, legal y de calidad de la plataforma de IA para empresas de Timbal.</span></div>
+  </div>
+</div></footer>
+<dialog class="rdlg" id="reto-dlg" aria-labelledby="reto-title">
+ <div class="r-in">
+  <div class="r-head">
+   <div><p class="kick">Menos de 1 minuto</p><h2 id="reto-title">Explícanos tu reto</h2></div>
+   <button type="button" class="r-x" data-close-reto aria-label="Cerrar">×</button>
+  </div>
+  <form name="reto" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" id="reto-form">
+   <input type="hidden" name="form-name" value="reto">
+   <input type="hidden" name="subject" id="r-subject" value="Nuevo reto · RUBIOCLOTET AI Solutions">
+   <p hidden><label>No rellenar: <input name="bot-field"></label></p>
+   <fieldset><legend><span>1</span>¿En qué área está el reto?</legend>
+    <div class="chips">
+     <label><input type="radio" name="Departamento" value="Dirección" required><span>Dirección</span></label>
+     <label><input type="radio" name="Departamento" value="Comercial y ventas"><span>Comercial y ventas</span></label>
+     <label><input type="radio" name="Departamento" value="Marketing y comunicación"><span>Marketing y comunicación</span></label>
+     <label><input type="radio" name="Departamento" value="Operaciones y atención al cliente"><span>Operaciones y atención al cliente</span></label>
+     <label><input type="radio" name="Departamento" value="Recursos humanos"><span>Recursos humanos</span></label>
+     <label><input type="radio" name="Departamento" value="Compras y administración"><span>Compras y administración</span></label>
+     <label><input type="radio" name="Departamento" value="Eventos"><span>Eventos</span></label>
+     <label><input type="radio" name="Departamento" value="Otro" data-otro="dep-otro"><span>Otro</span></label>
+    </div>
+    <input class="otro" id="dep-otro" type="text" maxlength="80" placeholder="¿Qué área? Escríbela aquí" aria-label="Otra área" hidden>
+   </fieldset>
+   <fieldset><legend><span>2</span>¿Qué necesitáis conseguir?</legend>
+    <div class="chips">
+     <label><input type="radio" name="Necesidad" value="Ahorrar tiempo en tareas repetitivas" required><span>Ahorrar tiempo en tareas repetitivas</span></label>
+     <label><input type="radio" name="Necesidad" value="Tener datos para decidir"><span>Tener datos para decidir</span></label>
+     <label><input type="radio" name="Necesidad" value="Vender más o captar clientes"><span>Vender más o captar clientes</span></label>
+     <label><input type="radio" name="Necesidad" value="Mejorar la experiencia del cliente"><span>Mejorar la experiencia del cliente</span></label>
+     <label><input type="radio" name="Necesidad" value="Ordenar información y documentos"><span>Ordenar información y documentos</span></label>
+     <label><input type="radio" name="Necesidad" value="Formar o informar al equipo"><span>Formar o informar al equipo</span></label>
+     <label><input type="radio" name="Necesidad" value="Otro" data-otro="nec-otro"><span>Otro</span></label>
+    </div>
+    <input class="otro" id="nec-otro" type="text" maxlength="120" placeholder="¿Qué necesitáis? Escríbelo aquí" aria-label="Otra necesidad" hidden>
+   </fieldset>
+   <fieldset><legend><span>3</span>Tu reto, en una o dos frases</legend>
+    <textarea name="Reto" id="r-reto" rows="3" maxlength="600" required placeholder="Ej.: Queremos saber qué clientes vienen a nuestras ferias y qué les interesa, sin depender de hojas de cálculo."></textarea>
+   </fieldset>
+   <fieldset><legend><span>4</span>¿A quién respondemos?</legend>
+    <div class="r-grid">
+     <label class="fld">Nombre<input name="Nombre" id="r-nombre" autocomplete="name" required></label>
+     <label class="fld">Empresa<input name="Empresa" id="r-empresa" autocomplete="organization" required></label>
+     <label class="fld">Email<input type="email" name="Email" autocomplete="email" required></label>
+     <label class="fld"><span>Teléfono <i>(opcional)</i></span><input type="tel" name="Telefono" autocomplete="tel"></label>
+    </div>
+   </fieldset>
+   <label class="consent"><input type="checkbox" name="Consentimiento" value="Acepta" required><span>Acepto que RUBIOCLOTET use estos datos solo para responder a mi solicitud.</span></label>
+   <p class="r-err" id="r-err" role="alert" hidden>No hemos podido enviar tu reto. Inténtalo de nuevo o escríbenos a digital@rubioclotet.com.</p>
+   <button type="submit" class="btn lime r-send" id="r-send">Enviar mi reto</button>
+  </form>
+  <div class="r-ok" id="r-ok" hidden role="status">
+   <p class="r-tick">✓</p>
+   <h3 id="r-ok-t">¡Recibido!</h3>
+   <p>Hemos recibido tu reto correctamente. Nuestro equipo lo revisará y te contestará con una propuesta de prototipo de solución en pocas horas, sin compromiso.</p>
+   <button type="button" class="btn line" data-close-reto>Cerrar</button>
+  </div>
+ </div>
+</dialog>
+<script>
+{
+  const rd=document.getElementById('reto-dlg');
+  if(rd){
+    const f=document.getElementById('reto-form'),ok=document.getElementById('r-ok'),err=document.getElementById('r-err'),send=document.getElementById('r-send');
+    const closeMenu=()=>{const mn=document.getElementById('mnav'),bg=document.getElementById('burger');if(mn){mn.hidden=true;}if(bg){bg.setAttribute('aria-expanded','false');}};
+    const openR=e=>{if(e)e.preventDefault();closeMenu();rd.showModal();};
+    document.querySelectorAll('[data-open-reto]').forEach(b=>b.addEventListener('click',openR));
+    rd.querySelectorAll('[data-close-reto]').forEach(b=>b.addEventListener('click',()=>rd.close()));
+    rd.addEventListener('click',e=>{if(e.target===rd)rd.close();});
+    if(location.hash==='#reto')rd.showModal();
+    f.querySelectorAll('.chips input[type=radio]').forEach(r=>r.addEventListener('change',()=>{
+      const grp=f.querySelectorAll('input[name="'+r.name+'"]');
+      grp.forEach(x=>{if(x.dataset.otro){const box=document.getElementById(x.dataset.otro);box.hidden=!x.checked;box.required=x.checked;if(x.checked)box.focus();}});
+    }));
+    f.addEventListener('reset',()=>f.querySelectorAll('.otro').forEach(b=>{b.hidden=true;b.required=false;}));
+    f.addEventListener('submit',async e=>{
+      e.preventDefault();err.hidden=true;
+      const d=new FormData(f);
+      for(const [k,id] of [['Departamento','dep-otro'],['Necesidad','nec-otro']]){if(d.get(k)==='Otro'){const t=document.getElementById(id).value.trim();d.set(k,t?'Otro: '+t:'Otro');}}
+      document.getElementById('r-subject').value='Nuevo reto · '+(d.get('Empresa')||'')+' · '+(d.get('Departamento')||'')+' · '+(d.get('Necesidad')||'');
+      d.set('subject',document.getElementById('r-subject').value);
+      send.disabled=true;send.textContent='Enviando…';
+      try{
+        const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(d).toString()});
+        if(!r.ok)throw new Error(r.status);
+        const n=(d.get('Nombre')||'').trim().split(' ')[0];
+        document.getElementById('r-ok-t').textContent=n?'¡Recibido, '+n+'!':'¡Recibido!';
+        f.hidden=true;ok.hidden=false;f.reset();
+      }catch(x){err.hidden=false;}
+      send.disabled=false;send.textContent='Enviar mi reto';
+    });
+    rd.addEventListener('close',()=>{if(!ok.hidden){ok.hidden=true;f.hidden=false;}});
+  }
+}
+</script>
+<!-- SITE-FOOTER:END -->
+
+
+<script>
+{
+  const tabs=[...document.querySelectorAll('.tab3')];
+  const pick=t=>{tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);const p=document.getElementById(x.getAttribute('aria-controls'));p.hidden=!on;if(!on){const v=p.querySelector('video');if(v)v.pause();}});};
+  const snb=[...document.querySelectorAll('.sn-t')];
+  const sync=t=>snb.forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t.id));
+  tabs.forEach(t=>t.addEventListener('click',()=>{pick(t);sync(t);}));
+  const sn=document.getElementById('subnav'),sol=document.getElementById('solucio'),t3=document.querySelector('.tabs3'),nv=document.querySelector('nav');
+  snb.forEach(b=>b.addEventListener('click',()=>{const t=document.getElementById(b.dataset.tab);pick(t);sync(t);
+    const y=sol.getBoundingClientRect().top+scrollY-nv.offsetHeight;history.replaceState(null,'','#solucio');window.scrollTo({top:y,behavior:'smooth'});}));
+  const chk=()=>{const nb=nv.querySelector('.in').getBoundingClientRect().bottom;const show=t3.getBoundingClientRect().bottom<nb&&sol.getBoundingClientRect().bottom>nb+120;if(sn.hidden===show)sn.hidden=!show;};
+  addEventListener('scroll',chk,{passive:true});addEventListener('resize',chk);chk();
+  const bg=document.getElementById('burger'),mn=document.getElementById('mnav');
+  const setM=o=>{bg.setAttribute('aria-expanded',o);bg.setAttribute('aria-label',o?'Tancar menú':'Obrir menú');mn.hidden=!o;};
+  bg.addEventListener('click',()=>setM(mn.hidden));
+  mn.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setM(false)));
+
+  const dq=document.getElementById('quote');
+  if(dq){
+    const eur=n=>new Intl.NumberFormat('es-ES',{useGrouping:'always',maximumFractionDigits:n%1?2:0,minimumFractionDigits:n%1?2:0}).format(n)+' €';
+    const P={base:190,com:[5,49,29],cli:[10,6,3.5],licA:390,licM:490};
+    const cost=(c,k)=>{const cm=Math.min(c,P.com[0])*P.com[1]+Math.max(0,c-P.com[0])*P.com[2];const cl=Math.min(k,P.cli[0])*P.cli[1]+Math.max(0,k-P.cli[0])*P.cli[2];return{cm,cl,t:P.base+cm+cl};};
+    let annual=true;
+    const $=id=>document.getElementById(id);
+    const draw=()=>{
+      const c=+$('r-com').value,k=+$('r-cli').value,ev=+$('r-ev').value;
+      $('o-com').textContent=c;$('o-cli').textContent=k;$('o-ev').textContent=ev;
+      const r=cost(c,k);
+      $('t-ev').textContent=eur(r.t);
+      $('t-per').textContent=k?'+ IVA · '+eur(Math.round(r.t/k*100)/100)+' por cliente':'+ IVA';
+      const c1=Math.min(c,5),c2=Math.max(0,c-5),k1=Math.min(k,10),k2=Math.max(0,k-10);
+      const rows=[['Activación del evento',P.base],[c1+' comercial'+(c1===1?'':'es')+' × 49 €',c1*49]];
+      if(c2)rows.push([c2+' comercial'+(c2===1?'':'es')+' más × 29 €',c2*29]);
+      if(k1)rows.push([k1+' cliente'+(k1===1?'':'s')+' × 6 €',k1*6]);
+      if(k2)rows.push([k2+' cliente'+(k2===1?'':'s')+' más × 3,50 €',k2*3.5]);
+      $('brk').innerHTML=rows.map(x=>'<tr><td>'+x[0]+'</td><td>'+eur(x[1])+'</td></tr>').join('');
+      const lic=annual?P.licA*12:P.licM*12;
+      $('y-lic-l').textContent=annual?'Licencia anual':'Licencia mensual × 12';$('y-lic').textContent=eur(lic);
+      $('y-ev-l').textContent=ev+' evento'+(ev===1?'':'s')+' como este';$('y-ev').textContent=eur(r.t*ev);
+      $('y-tot').textContent=eur(5990+lic+r.t*ev);
+    };
+    const setPlan=a=>{annual=a;$('pl-a').setAttribute('aria-pressed',a);$('pl-m').setAttribute('aria-pressed',!a);
+      $('lic-p').textContent=eur(a?P.licA:P.licM);
+      $('lic-note').textContent=a?'4.680 € al año, pago al firmar · ahorras 1.200 €':'Sin permanencia · baja cuando quieras';
+      $('lic-when').textContent=a?'Se factura al firmar':'Se factura cada mes';draw();};
+    $('pl-a').addEventListener('click',()=>setPlan(true));$('pl-m').addEventListener('click',()=>setPlan(false));
+    ['r-com','r-cli','r-ev'].forEach(id=>$(id).addEventListener('input',draw));
+    document.querySelectorAll('[data-open-quote]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();const mn=document.getElementById('mnav');if(mn&&!mn.hidden){mn.hidden=true;document.getElementById('burger').setAttribute('aria-expanded','false');}dq.showModal();draw();}));
+    window.addEventListener('hashchange',()=>{if(location.hash==='#presupuesto'&&!dq.open){dq.showModal();draw();}});
+    dq.querySelector('[data-close-quote]').addEventListener('click',()=>dq.close());
+    dq.addEventListener('click',e=>{if(e.target===dq)dq.close();});
+    if(location.hash==='#presupuesto'){dq.showModal();}
+    draw();
+  }
+
+
+}
+</script>
+</body>
+</html>

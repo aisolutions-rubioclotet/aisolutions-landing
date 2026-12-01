@@ -10,7 +10,7 @@
     X-Robots-Tag = "noindex, nofollow"
 
 # Las imágenes públicas no cambian a menudo: caché larga.
-# (Todo lo que hay en /cbg lo sirve la función de acceso, sin caché.)
+# (Todo lo que hay en /cbg y /osonaevents lo sirve la función de acceso, sin caché.)
 [[headers]]
   for = "/img/*"
   [headers.values]

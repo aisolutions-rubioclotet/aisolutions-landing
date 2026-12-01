@@ -14,7 +14,7 @@ Cada cambio que se sube a la rama `main` se publica automáticamente.
 
 - `/` — presentación de RUBIOCLOTET · AI Solutions y proyectos.
 - `/cbg/` — propuesta SAPORITA (CBG). Protegida con código de acceso mediante
-  `netlify/edge-functions/cbg-gate.ts`. El código se guarda en la variable de entorno
+  `netlify/edge-functions/private-gate.ts`. El código se guarda en la variable de entorno
   `CBG_ACCESS_CODE` de Netlify, no en este repositorio.
 
 ## Footer común
@@ -27,3 +27,15 @@ y formulario «Explícanos tu reto») es el mismo en todas las páginas. Se edit
 
 Cada página nueva debe incluir los marcadores `<!-- SITE-FOOTER:START -->` y
 `<!-- SITE-FOOTER:END -->` antes de su `<script>`.
+
+## Propuestas privadas
+
+Todas pasan por `netlify/edge-functions/private-gate.ts`, cada una con su código en una variable de entorno de Netlify:
+
+| Ruta | Propuesta | Variable |
+| --- | --- | --- |
+| `/cbg/` | SAPORITA (CBG) | `CBG_ACCESS_CODE` |
+| `/osonaevents/` | Osona Events (Osona Turisme), en catalán | `OSONA_ACCESS_CODE` |
+
+Para añadir una nueva: crear la carpeta con su `index.html` (con los marcadores del footer común),
+añadir una entrada en `GATES` y su ruta en `config.path`, y crear la variable de entorno en Netlify.
