@@ -264,6 +264,10 @@ dialog.qdlg::backdrop{background:rgba(4,19,10,.6);backdrop-filter:blur(3px)}
 .ben.three{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(max-width:860px){.ben.three{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){.tabs3.two{grid-template-columns:minmax(0,1fr)}}
+:root{--red:#C8363A;--red-t:light-dark(#C8363A,#ec5b57);--red-on-dark:#ec5b57}
+/* Osona Events: los textos de acento van en el rojo de la marca */
+.hero h1 span,.ph .n{color:var(--red-t)}
+.prob .qs b,.tab3[aria-selected=true] small{color:var(--red-on-dark)}
 </style>
 </head>
 <body>
@@ -300,7 +304,7 @@ dialog.qdlg::backdrop{background:rgba(4,19,10,.6);backdrop-filter:blur(3px)}
 
 <section class="band prob" id="repte"><div class="in wrap">
   <div>
-    <p class="kick" style="color:var(--lime)">El repte</p>
+    <p class="kick" style="color:var(--red-on-dark)">El repte</p>
     <p class="qs">On el fem?<br>Qui ens ho resol?<br>Ens hi podem refiar?<b>Fins ara, l’oferta d’Osona per a esdeveniments era dispersa.</b></p>
   </div>
   <div class="pains">
