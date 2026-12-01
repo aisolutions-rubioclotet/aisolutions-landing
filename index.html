@@ -253,28 +253,43 @@ dialog.rdlg::backdrop{background:rgba(10,10,10,.6);backdrop-filter:blur(3px)}
 .r-ok .btn{cursor:pointer;font:inherit;font-weight:700;border:0}
 @media(max-width:860px){.timbal{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){.tb-points,.r-grid{grid-template-columns:minmax(0,1fr)}.seal{flex-direction:column;align-items:flex-start}}
+
+/* ===== Logo animado ===== */
+.alogo{position:relative;width:min(100%,420px);aspect-ratio:3051/893;margin-bottom:26px}
+.alogo>img{width:100%;height:auto;display:block}
+.alogo .ab{position:absolute;background:#0b0b0b;left:64.045%;top:70.32%;width:3.278%;height:11.198%;animation:rcDot 7s cubic-bezier(.65,0,.35,1) infinite}
+.alogo .at{position:absolute;left:55.556%;top:83.539%;width:44.444%;height:16.349%;opacity:0;animation:rcTxt 7s ease infinite}
+@keyframes rcDot{0%,14%{left:64.045%;top:70.32%;width:3.278%;height:11.198%}30%,80%{left:55.556%;top:83.539%;width:44.444%;height:16.349%}96%,100%{left:64.045%;top:70.32%;width:3.278%;height:11.198%}}
+@keyframes rcTxt{0%,30%{opacity:0}37%,75%{opacity:1}80%,100%{opacity:0}}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .alogo{filter:invert(1)}}
+:root[data-theme=dark] .alogo{filter:invert(1)}
+@media(prefers-reduced-motion:reduce){.alogo .ab{animation:none;left:55.556%;top:83.539%;width:44.444%;height:16.349%}.alogo .at{animation:none;opacity:1}}
+.rc-intro strong{font-weight:900}
+a.li.lk{display:block;text-decoration:none;color:var(--mute);border-radius:6px;transition:background .15s}
+a.li.lk:hover{background:color-mix(in srgb,var(--ink) 5%,transparent)}
+a.li.li-new.lk:hover{background:color-mix(in srgb,var(--lime) 28%,transparent)}
+.arr{font-weight:400;color:var(--leaf)}
 </style>
 </head>
 <body>
 <nav><div class="in">
   <a href="/" aria-label="Inicio"><img class="logo logo-light" src="img/rc_black.png" alt="RUBIOCLOTET AI Solutions"><img class="logo logo-dark" src="img/rc_white.png" alt="RUBIOCLOTET AI Solutions"></a>
-  <div class="links"><a href="#ai">Sobre AI Solutions</a><a href="#proyectos">Soluciones</a></div>
+  <div class="links"><a href="#ai">Sobre AI Solutions</a><a href="#proyectos">Solutions</a></div>
   <a class="btn talk" href="#reto" data-open-reto>Explícanos tu reto</a>
   <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button>
 </div>
-<div class="mnav" id="mnav" hidden><a href="#ai">Sobre AI Solutions</a><a href="#proyectos">Soluciones</a><a href="#reto" data-open-reto>Explícanos tu reto</a></div>
+<div class="mnav" id="mnav" hidden><a href="#ai">Sobre AI Solutions</a><a href="#proyectos">Solutions</a><a href="#reto" data-open-reto>Explícanos tu reto</a></div>
 </nav>
 
 <section class="band rc rc-top" id="ai"><div class="in">
   <div class="rc-head">
     <div>
-      <img class="rc-logo logo-light" src="img/rc_black.png" alt="RUBIOCLOTET AI Solutions" width="900" height="263">
-      <img class="rc-logo logo-dark" src="img/rc_white.png" alt="RUBIOCLOTET AI Solutions" width="900" height="263">
-      <h2 class="rc-title">Nuevas capacidades, mismo propósito.</h2>
+      <div class="alogo" role="img" aria-label="RUBIOCLOTET AI Solutions"><img src="img/rc_letters.png" alt="" width="1200" height="351"><span class="ab"></span><img class="at" src="img/rc_bartext.png" alt="" width="533" height="57"></div>
+      <h2 class="rc-title">Un nuevo departamento para dar respuesta a infinidad de retos corporativos.</h2>
     </div>
     <div class="rc-intro">
-      <p>La inteligencia artificial abre un escenario nuevo: desarrollar herramientas a medida es cada vez más ágil, accesible y eficiente. Hoy podemos resolver necesidades que hasta hace poco exigían inversiones y desarrollos mucho más costosos.</p>
-      <p>RUBIOCLOTET AI Solutions nace del conocimiento y el criterio que hemos ganado durante años trabajando junto a grandes empresas. Combinamos estrategia, creatividad y tecnología para convertir necesidades reales en soluciones que facilitan el día a día y hacen crecer el negocio.</p>
+      <p>La inteligencia artificial abre un escenario nuevo: <strong>desarrollar herramientas a medida es cada vez más ágil, accesible y eficiente.</strong> Hoy podemos resolver necesidades que hasta hace poco exigían inversiones y desarrollos mucho más costosos.</p>
+      <p><strong>RUBIOCLOTET AI Solutions</strong> nace del conocimiento y el criterio que hemos ganado durante años trabajando junto a grandes empresas. Combinamos estrategia, creatividad y tecnología para <strong>convertir necesidades reales en soluciones que facilitan el día a día y hacen crecer el negocio.</strong></p>
       <a class="btn lime" href="#proyectos">Ver soluciones</a>
     </div>
   </div>
@@ -283,14 +298,14 @@ dialog.rdlg::backdrop{background:rgba(10,10,10,.6);backdrop-filter:blur(3px)}
   <div class="rc-cols">
     <div class="col" id="divisiones">
       <h3 class="ct">Las tres divisiones de RUBIOCLOTET</h3>
-      <div class="li"><b>Marketing &amp; Communication</b>Estrategia creativa, branding, marketing, comunicación, comunidades, eventos y experiencias. Hacemos crecer las marcas.</div>
-      <div class="li"><b>Eventos &amp; Activaciones de marca</b>Eventos corporativos, activaciones de marca, acciones especiales, producción de eventos, events branding, booking &amp; transfers.</div>
-      <div class="li li-new"><b>AI Solutions <span class="new">NEW</span></b>Consultoría en IA, asistentes inteligentes, automatización, optimización de procesos y herramientas a medida. Hacemos que las empresas funcionen mejor.</div>
+      <a class="li lk" href="https://rubioclotet.com" target="_blank" rel="noopener"><b>Marketing &amp; Communication <span class="arr">↗</span></b>Estrategia creativa, branding, marketing, comunicación, comunidades, eventos y experiencias. Hacemos crecer las marcas.</a>
+      <a class="li lk" href="https://rubioclotet.com/rcevents" target="_blank" rel="noopener"><b>Eventos &amp; Activaciones de marca <span class="arr">↗</span></b>Eventos corporativos, activaciones de marca, acciones especiales, producción de eventos, events branding, booking &amp; transfers.</a>
+      <a class="li li-new lk" href="https://aisolutions.rubioclotet.com"><b>AI Solutions <span class="new">NEW</span> <span class="arr">↗</span></b>Consultoría en IA, asistentes inteligentes, automatización, optimización de procesos y herramientas a medida. Hacemos que las empresas funcionen mejor.</a>
       <div class="motto">No cambiamos nuestra esencia. Ampliamos nuestra capacidad de resolver.</div>
     </div>
     <div class="col" id="departamentos">
       <h3 class="ct">Soluciones por departamento</h3>
-      <p class="cn">Ordenamos la oferta según las necesidades de la empresa, no según las herramientas.</p>
+      <p class="cn">Llevamos años acompañando a las empresas en su departamento de marketing y comunicación. Ahora ha llegado el momento de ofrecer e implementar soluciones transversales a todos los departamentos, según los principales retos de cada empresa.</p>
       <div class="li"><b>Recursos humanos</b>Onboarding, asistentes internos, formación y conocimiento corporativo.</div>
       <div class="li"><b>Comercial</b>Propuestas, preparación de visitas y seguimiento de oportunidades.</div>
       <div class="li"><b>Compras</b>Comparación de ofertas, proveedores y gestión documental.</div>
@@ -329,7 +344,7 @@ dialog.rdlg::backdrop{background:rgba(10,10,10,.6);backdrop-filter:blur(3px)}
 
   <div class="rc-proj" id="proyectos">
     <div>
-      <h3 class="ct">Proyectos y demostraciones</h3>
+      <h3 class="ct">Soluciones desarrolladas</h3>
       <p class="cn">Herramientas a medida ya en marcha.</p>
       <p class="quote">No vendemos inteligencia artificial. Vendemos la capacidad de resolver problemas que hasta ahora no se podían resolver.</p>
     </div>
