@@ -1,0 +1,20 @@
+# Sitio estático: no hay build, se publica la raíz del repositorio.
+[build]
+  publish = "."
+  command = ""
+
+# La landing es una propuesta privada: que no la indexen los buscadores.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+# Los vídeos y las imágenes no cambian a menudo: caché larga.
+[[headers]]
+  for = "/videos/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+[[headers]]
+  for = "/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
