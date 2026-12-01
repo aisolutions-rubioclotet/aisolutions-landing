@@ -194,7 +194,18 @@ dialog.qdlg::backdrop{background:rgba(4,19,10,.6);backdrop-filter:blur(3px)}
 .q-head h2{font-size:clamp(26px,3vw,38px)}
 .q-head .kick{margin-bottom:6px}
 .q-x{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);background:none;color:var(--ink);font-size:22px;line-height:1;cursor:pointer}
-.q-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.q-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.q-card.q-use{margin-top:14px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(18px,3vw,40px);padding:clamp(18px,2.6vw,28px)}
+.use-l{display:flex;flex-direction:column;gap:10px}
+.use-r{border-left:1px solid rgba(242,245,238,.18);padding-left:clamp(18px,3vw,40px)}
+.q-use .rng{margin-top:14px}
+.q-use .rng label{color:#f2f5ee}
+.q-use .rng output{color:var(--lime)}
+.q-use .rng input{accent-color:var(--lime)}
+.use-tot{margin-top:22px;padding-top:18px;border-top:1px solid rgba(242,245,238,.18)}
+.q-use .total .big{color:#fff}
+.q-use .brk td{border-top-color:rgba(242,245,238,.18);color:#f2f5ee}
+.q-use .brk td:last-child{color:var(--lime)}
 .q-card{border:1px solid var(--line);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:10px;background:var(--bg)}
 .q-card.dark{background:var(--deep);border-color:var(--deep);color:#f2f5ee}
 .q-card .n{font-size:13px;font-weight:900;color:var(--leaf);text-transform:uppercase;letter-spacing:.06em}
@@ -237,7 +248,7 @@ dialog.qdlg::backdrop{background:rgba(4,19,10,.6);backdrop-filter:blur(3px)}
 .bill div{border-left:4px solid var(--lime);padding:4px 0 4px 14px;font-size:15px}
 .bill b{display:block;font-size:16px}
 .q-foot{margin-top:22px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
-@media(max-width:860px){.q-cards{grid-template-columns:minmax(0,1fr)}.calc{grid-template-columns:minmax(0,1fr)}.year{grid-template-columns:repeat(2,minmax(0,1fr))}.year div:nth-child(2){border-right:0}.year div{border-bottom:1px solid var(--line)}.bill{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.q-cards,.q-card.q-use{grid-template-columns:minmax(0,1fr)}.use-r{border-left:0;padding-left:0;border-top:1px solid rgba(242,245,238,.18);padding-top:18px}.year{grid-template-columns:repeat(2,minmax(0,1fr))}.year div:nth-child(2){border-right:0}.year div{border-bottom:1px solid var(--line)}.bill{grid-template-columns:minmax(0,1fr)}}
 .cbg-cta{background:var(--panel)}
 .cta-in{display:flex;justify-content:space-between;align-items:center;gap:28px;flex-wrap:wrap}
 .cta-in h2{font-size:clamp(28px,3.4vw,44px)}
@@ -275,7 +286,7 @@ dialog.qdlg::backdrop{background:rgba(4,19,10,.6);backdrop-filter:blur(3px)}
   <div>
     <p class="kick">Propuesta 2027 · RUBIOCLOTET AI Solutions</p>
     <h1>Una solución a medida <span>para SAPORITA de CBG</span></h1>
-    <p class="lead">Una app de control que convierte un evento presencial en datos: quién viene, qué le interesa a cada asistente y qué se vende, en directo y con un informe final que se puede presentar.</p>
+    <p class="lead">Una app de control que convierte cada SAPORITA en datos: quién viene, qué le interesa a cada asistente y qué se vende, en directo y con un informe final que se puede presentar.</p>
     <div class="cta"><a class="btn lime" href="#solucion">Ver la app en funcionamiento</a></div>
     <p class="origin"><b>Por qué la proponemos.</b> Asistimos al último SAPORITA en Madrid y detectamos una oportunidad clara: dar al evento una herramienta que conecte la convocatoria, la planificación, lo que pasa en sala y los resultados. Con lo que vimos construimos un prototipo funcional.</p>
   </div>
@@ -302,10 +313,10 @@ dialog.qdlg::backdrop{background:rgba(4,19,10,.6);backdrop-filter:blur(3px)}
 <section class="band" id="solucion"><div class="in">
   <p class="kick">La solución</p>
   <h2>Una solución efectiva para reducir los costes de convocatoria y calcular el ROI de cada evento.</h2>
-  <p class="lead" style="margin-top:16px">Dirección configura el evento, el equipo comercial lo trabaja y el asistente lo vive desde su móvil. Cada perfil tiene su propia solución y todas comparten el mismo dato, de la convocatoria al informe final.</p>
+  <p class="lead" style="margin-top:16px">Dirección configura el evento, el equipo comercial lo completa y el asistente lo valora en directo desde su móvil. Cada perfil tiene su propia solución y todas comparten el mismo dato, de la convocatoria al informe final.</p>
   <div class="tabs3" role="tablist">
     <button class="tab3" role="tab" id="t-com" aria-controls="p-com" aria-selected="true"><span>Comercial</span><small>Convoca, planifica, acompaña y reporta</small></button>
-    <button class="tab3" role="tab" id="t-cli" aria-controls="p-cli" aria-selected="false"><span>Cliente</span><small>Vive el evento desde su móvil</small></button>
+    <button class="tab3" role="tab" id="t-cli" aria-controls="p-cli" aria-selected="false"><span>Cliente</span><small>Evalúa la calidad del evento desde su móvil</small></button>
     <button class="tab3" role="tab" id="t-adm" aria-controls="p-adm" aria-selected="false"><span>Administrador</span><small>Crea el evento y lee los resultados</small></button>
   </div>
   <div class="pane" id="p-com" role="tabpanel" aria-labelledby="t-com">
@@ -386,16 +397,19 @@ dialog.qdlg::backdrop{background:rgba(4,19,10,.6);backdrop-filter:blur(3px)}
     <h3>La plataforma, todo el año</h3>
     <div class="seg" role="group" aria-label="Modalidad de pago"><button type="button" id="pl-a" aria-pressed="true">Anual</button><button type="button" id="pl-m" aria-pressed="false">Mensual</button></div>
     <p class="price"><span id="lic-p">390 €</span><small> /mes + IVA</small></p>
-    <p class="save" id="lic-note">4.680 € al año, pago al inicio · ahorras 1.200 €</p>
+    <p class="save" id="lic-note">4.680 € al año, pago al firmar · ahorras 1.200 €</p>
     <ul>
      <li>Dirección crea y configura eventos ilimitados</li>
      <li>Seguimiento de todos los eventos, día a día</li>
      <li>Espacio de cada comercial y área de clientes</li>
      <li>Alojamiento, seguridad, soporte y actualizaciones</li>
     </ul>
-    <span class="when" id="lic-when">Se factura al inicio del año</span>
+    <span class="when" id="lic-when">Se factura al firmar</span>
    </div>
-   <div class="q-card dark">
+  </div>
+
+  <div class="q-card dark q-use">
+   <div class="use-l">
     <p class="n">3 · Uso en directo</p>
     <h3>Por evento, según uso real</h3>
     <p class="price">190 €<small> por evento + uso</small></p>
@@ -408,20 +422,16 @@ dialog.qdlg::backdrop{background:rgba(4,19,10,.6);backdrop-filter:blur(3px)}
     <p class="muted">Cuantos más comerciales y clientes, menos cuesta cada uno.</p>
     <span class="when">Se factura al acabar cada evento</span>
    </div>
-  </div>
-
-  <div class="calc">
-   <div>
-    <h3>Calcula el coste de un evento</h3>
-    <p class="muted">Mueve los controles para ver cómo cambia.</p>
+   <div class="use-r">
+    <p class="n">Calcula el coste de un evento</p>
     <div class="rng"><label for="r-com">Comerciales que usan la app <output id="o-com">4</output></label><input type="range" id="r-com" min="1" max="20" value="4"></div>
     <div class="rng"><label for="r-cli">Clientes que usan la app <output id="o-cli">60</output></label><input type="range" id="r-cli" min="0" max="300" step="5" value="60"></div>
     <div class="rng"><label for="r-ev">Eventos SAPORITA al año <output id="o-ev">2</output></label><input type="range" id="r-ev" min="1" max="12" value="2"></div>
-   </div>
-   <div>
-    <p class="muted">Coste de uso de un evento</p>
-    <div class="total"><span class="big" id="t-ev">0 €</span><span class="muted" id="t-per">+ IVA</span></div>
-    <table class="brk"><tbody id="brk"></tbody></table>
+    <div class="use-tot">
+     <p class="muted">Coste de uso de un evento</p>
+     <div class="total"><span class="big" id="t-ev">0 €</span><span class="muted" id="t-per">+ IVA</span></div>
+     <table class="brk"><tbody id="brk"></tbody></table>
+    </div>
    </div>
   </div>
 
@@ -434,14 +444,13 @@ dialog.qdlg::backdrop{background:rgba(4,19,10,.6);backdrop-filter:blur(3px)}
 
   <h3 class="bill-t">Qué pagas en cada momento</h3>
   <div class="bill">
-   <div><b>Al firmar, al inicio del año</b>Onboarding y licencia Always-On (anual, o el primer mes si es mensual).</div>
+   <div><b>Al firmar</b>Onboarding y licencia Always-On (anual, o el primer mes si es mensual).</div>
    <div><b>Cada mes, si eliges mensual</b>Licencia sin permanencia: puedes darla de baja cuando quieras.</div>
    <div><b>Al acabar cada evento</b>El uso en directo, según los comerciales y clientes que han usado la app.</div>
   </div>
 
   <div class="q-foot">
    <span>Precios en euros, IVA no incluido. A partir del segundo año, sin onboarding.</span>
-   <a class="btn lime" href="mailto:digital@rubioclotet.com?subject=Propuesta%20SAPORITA%202027">Aceptar o comentar la propuesta</a>
   </div>
  </div>
 </dialog>
@@ -661,8 +670,8 @@ dialog.rdlg::backdrop{background:rgba(10,10,10,.6);backdrop-filter:blur(3px)}
     };
     const setPlan=a=>{annual=a;$('pl-a').setAttribute('aria-pressed',a);$('pl-m').setAttribute('aria-pressed',!a);
       $('lic-p').textContent=eur(a?P.licA:P.licM);
-      $('lic-note').textContent=a?'4.680 € al año, pago al inicio · ahorras 1.200 €':'Sin permanencia · baja cuando quieras';
-      $('lic-when').textContent=a?'Se factura al inicio del año':'Se factura cada mes';draw();};
+      $('lic-note').textContent=a?'4.680 € al año, pago al firmar · ahorras 1.200 €':'Sin permanencia · baja cuando quieras';
+      $('lic-when').textContent=a?'Se factura al firmar':'Se factura cada mes';draw();};
     $('pl-a').addEventListener('click',()=>setPlan(true));$('pl-m').addEventListener('click',()=>setPlan(false));
     ['r-com','r-cli','r-ev'].forEach(id=>$(id).addEventListener('input',draw));
     document.querySelectorAll('[data-open-quote]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();const mn=document.getElementById('mnav');if(mn&&!mn.hidden){mn.hidden=true;document.getElementById('burger').setAttribute('aria-expanded','false');}dq.showModal();draw();}));
