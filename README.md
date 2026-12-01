@@ -16,3 +16,14 @@ Cada cambio que se sube a la rama `main` se publica automáticamente.
 - `/cbg/` — propuesta SAPORITA (CBG). Protegida con código de acceso mediante
   `netlify/edge-functions/cbg-gate.ts`. El código se guarda en la variable de entorno
   `CBG_ACCESS_CODE` de Netlify, no en este repositorio.
+
+## Footer común
+
+El footer (cierre «Frente a grandes retos…», contacto, tarjeta de partners de Timbal AI
+y formulario «Explícanos tu reto») es el mismo en todas las páginas. Se edita solo en
+`partials/footer.html` y se copia a cada página con:
+
+    python3 scripts/sync-footer.py
+
+Cada página nueva debe incluir los marcadores `<!-- SITE-FOOTER:START -->` y
+`<!-- SITE-FOOTER:END -->` antes de su `<script>`.

@@ -166,19 +166,9 @@ nav .links a:hover{color:var(--ink)}
 .step .badge.next{background:var(--ink);color:var(--bg)}
 .step .badge{display:inline-block;margin-top:10px;background:var(--lime);color:var(--deep);font-size:13px;font-weight:900;padding:4px 10px;border-radius:999px}
 /* close */
-.closing{background:#111;color:#fff}
-.closing .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,4vw,64px);align-items:end}
-.closing h2{font-size:clamp(32px,4vw,54px)}
-.closing p{color:#cfcfcf;margin-top:16px;max-width:54ch}
-.closing .btn{margin-top:28px}
-.contact{border-top:1px solid #333;padding-top:20px;display:grid;gap:8px;font-size:16px;color:#e8e8e8}
-.contact a{text-decoration:none}
-footer{background:#111;color:#9a9a9a;font-size:14px}
-footer .in{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center;border-top:1px solid #2a2a2a;padding-top:22px}
-footer img{height:44px;width:auto}
 @media(max-width:1100px) and (min-width:861px){.rc-cols{grid-template-columns:repeat(2,minmax(0,1fr))}.rc-cols .col:last-child{grid-column:1/-1}}
 @media(max-width:980px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.ben{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(3,minmax(0,1fr));border-top:0}.step{border-top:2px solid var(--ink);padding-bottom:22px}}
-@media(max-width:860px){.talk{display:none}.burger{display:flex}.rc-head,.rc-proj{grid-template-columns:minmax(0,1fr)}.rc-cols{grid-template-columns:minmax(0,1fr)}nav .links{display:none}nav .in{justify-content:space-between}.hero,.rc .top,.prob .wrap,.ph,.pane-top,.closing .wrap{grid-template-columns:minmax(0,1fr)}.phones{grid-template-columns:repeat(2,minmax(0,1fr))}.ph:nth-child(even) .txt{order:0}.grid3,.projects{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.talk{display:none}.burger{display:flex}.rc-head,.rc-proj{grid-template-columns:minmax(0,1fr)}.rc-cols{grid-template-columns:minmax(0,1fr)}nav .links{display:none}nav .in{justify-content:space-between}.hero,.rc .top,.prob .wrap,.ph,.pane-top{grid-template-columns:minmax(0,1fr)}.phones{grid-template-columns:repeat(2,minmax(0,1fr))}.ph:nth-child(even) .txt{order:0}.grid3,.projects{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.tabs3{grid-template-columns:minmax(0,1fr)}.tab3{padding:12px 16px}body{font-size:16px}.grid3,.grid2,.grid4,.projects,.ben,.steps{grid-template-columns:minmax(0,1fr)}.phone{width:32%}.projects img{max-height:300px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .proj-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
@@ -211,49 +201,8 @@ footer img{height:44px;width:auto}
 .tb-points b{display:block;color:#fff;font-size:16px;margin-bottom:2px}
 .new{display:inline-block;margin-left:6px;background:var(--lime);color:var(--deep);font-size:11px;font-weight:900;letter-spacing:.06em;padding:2px 8px;border-radius:999px;vertical-align:2px}
 .li-new{background:color-mix(in srgb,var(--lime) 16%,transparent);border-radius:6px;padding:9px 10px;border-top:0;margin-top:2px}
-.lime-t{color:var(--lime);display:block}
-.reto-note{font-size:16px;border-left:3px solid var(--lime);padding-left:12px;color:#e8e8e8!important}
-.seal{display:flex;align-items:center;gap:18px;border:1px solid #333;border-radius:10px;padding:14px 18px;max-width:640px}
-.seal img{width:110px;height:auto;flex:none}
-.seal b{display:block;color:#fff;font-size:15px}
-.seal span{font-size:14px;color:#9a9a9a}
-footer .in{align-items:center}
-/* ===== Reto form ===== */
-dialog.rdlg{width:min(720px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border:0;border-radius:16px;padding:0;background:var(--bg);color:var(--ink);box-shadow:0 40px 80px -20px rgba(0,0,0,.5)}
-dialog.rdlg::backdrop{background:rgba(10,10,10,.6);backdrop-filter:blur(3px)}
-.r-in{padding:clamp(18px,3vw,32px)}
-.r-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:10px}
-.r-head h2{font-size:clamp(26px,3vw,34px)}
-.r-head .kick{margin-bottom:4px}
-.q-x{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);background:none;color:var(--ink);font-size:22px;line-height:1;cursor:pointer}
-#reto-form fieldset{border:0;margin:0;padding:20px 0 0}
-#reto-form legend{font-weight:900;font-size:17px;display:flex;align-items:center;gap:10px;margin-bottom:10px;padding:0}
-#reto-form legend span{width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);display:inline-grid;place-items:center;font-size:14px;flex:none}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-#reto-form .otro{margin-top:10px;width:100%;font:inherit;font-size:16px;padding:11px 12px;border:2px solid var(--ink);border-radius:8px;background:var(--bg);color:var(--ink)}
-.chips label{cursor:pointer}
-.chips input{position:absolute;opacity:0;width:1px;height:1px}
-.chips span{display:inline-block;border:2px solid var(--line);border-radius:999px;padding:8px 14px;font-size:15px;font-weight:700;min-height:40px}
-.chips input:checked+span{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-.chips input:focus-visible+span{outline:3px solid var(--lime);outline-offset:2px}
-#reto-form textarea,#reto-form .fld input{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
-#reto-form textarea:focus,#reto-form .fld input:focus{border-color:var(--ink);outline:0}
-.r-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.fld{display:grid;gap:4px;font-size:14px;font-weight:700}
-.fld i{font-weight:400;color:var(--mute)}
-.consent{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--mute);margin-top:16px}
-.consent input{width:20px;height:20px;flex:none;margin-top:1px;accent-color:var(--ink)}
-.r-send{margin-top:16px;border:0;cursor:pointer;font:inherit;font-weight:900;width:100%;justify-content:center;font-size:17px}
-.r-send[disabled]{opacity:.6;cursor:wait}
-.r-err{color:#b3261e;font-weight:700;font-size:15px;margin-top:12px}
-.r-ok{text-align:center;padding:20px 0 6px}
-.r-tick{width:64px;height:64px;border-radius:50%;background:var(--lime);color:var(--deep);display:grid;place-items:center;font-size:32px;font-weight:900;margin:0 auto 14px}
-.r-ok h3{font-size:26px;margin-bottom:8px}
-.r-ok p{color:var(--mute);max-width:46ch;margin:0 auto 20px}
-.r-ok .btn{cursor:pointer;font:inherit;font-weight:700;border:0}
 @media(max-width:860px){.timbal{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:560px){.tb-points,.r-grid{grid-template-columns:minmax(0,1fr)}.seal{flex-direction:column;align-items:flex-start}}
-
+@media(max-width:560px){.tb-points{grid-template-columns:minmax(0,1fr)}}
 /* ===== Logo animado ===== */
 .alogo{position:relative;width:min(100%,420px);aspect-ratio:3051/893;margin-bottom:26px}
 .alogo>img{width:100%;height:auto;display:block}
@@ -371,26 +320,87 @@ a.li.li-new.lk:hover{background:color-mix(in srgb,var(--lime) 28%,transparent)}
   </div>
 </div></section>
 
-<section class="band closing" id="contacto"><div class="in wrap">
-  <div>
-    <h2>Frente a grandes retos, grandes soluciones. <span class="lime-t">Detecta, soluciona, comunica.</span></h2>
-    <p>Partimos de cómo trabaja tu equipo para diseñar herramientas a medida que se notan en el día a día y en los resultados.</p>
-    <p class="reto-note">Explícanos cuál es tu principal reto (que no problema) y nuestro equipo te contestará con un prototipo de solución en pocas horas, sin compromiso.</p>
-    <a class="btn lime" href="#reto" data-open-reto>Explícanos tu reto</a>
+<!-- SITE-FOOTER:START -->
+<!-- Footer común de aisolutions.rubioclotet.com.
+     Se edita SOLO aquí y se copia a todas las páginas con: python3 scripts/sync-footer.py -->
+<style>
+.sitefoot{background:#111;color:#fff;padding:clamp(48px,6vw,88px) max(5vw,16px) clamp(28px,3vw,40px)}
+.sf-in{max-width:1240px;margin:0 auto}
+.sf-main{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,4vw,64px);align-items:end}
+.sitefoot h2{font-size:clamp(32px,4vw,54px);font-weight:900;line-height:1.05;letter-spacing:-.02em;margin:0;color:#fff}
+.sf-lime{color:var(--lime);display:block}
+.sitefoot p{color:#cfcfcf;margin:16px 0 0;max-width:54ch}
+.sitefoot .sf-note{font-size:16px;border-left:3px solid var(--lime);padding-left:12px;color:#e8e8e8}
+.sitefoot .sf-cta{margin-top:26px}
+.sf-contact{border-top:1px solid #333;padding-top:20px;display:grid;gap:8px;font-size:16px;color:#e8e8e8}
+.sf-contact img{height:64px;width:auto;margin-bottom:10px}
+.sf-contact a{color:inherit;text-decoration:none}
+.sf-contact a:hover{color:var(--lime)}
+.sf-partner{margin-top:clamp(36px,5vw,56px);display:flex;align-items:center;gap:24px;border:1px solid #333;border-radius:12px;padding:20px 24px}
+.sf-partner img{width:130px;height:auto;flex:none}
+.sf-partner b{display:block;color:#fff;font-size:16px}
+.sf-partner span{font-size:15px;color:#a8a8a8}
+@media(max-width:860px){.sf-main{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.sf-partner{flex-direction:column;align-items:flex-start}.r-grid{grid-template-columns:minmax(0,1fr)}}
+/* ===== Reto form ===== */
+dialog.rdlg{width:min(720px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border:0;border-radius:16px;padding:0;background:var(--bg);color:var(--ink);box-shadow:0 40px 80px -20px rgba(0,0,0,.5)}
+dialog.rdlg::backdrop{background:rgba(10,10,10,.6);backdrop-filter:blur(3px)}
+.r-in{padding:clamp(18px,3vw,32px)}
+.r-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:10px}
+.r-head h2{font-size:clamp(26px,3vw,34px)}
+.r-head .kick{margin-bottom:4px}
+.r-x{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);background:none;color:var(--ink);font-size:22px;line-height:1;cursor:pointer}
+#reto-form fieldset{border:0;margin:0;padding:20px 0 0}
+#reto-form legend{font-weight:900;font-size:17px;display:flex;align-items:center;gap:10px;margin-bottom:10px;padding:0}
+#reto-form legend span{width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);display:inline-grid;place-items:center;font-size:14px;flex:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+#reto-form .otro{margin-top:10px;width:100%;font:inherit;font-size:16px;padding:11px 12px;border:2px solid var(--ink);border-radius:8px;background:var(--bg);color:var(--ink)}
+.chips label{cursor:pointer}
+.chips input{position:absolute;opacity:0;width:1px;height:1px}
+.chips span{display:inline-block;border:2px solid var(--line);border-radius:999px;padding:8px 14px;font-size:15px;font-weight:700;min-height:40px}
+.chips input:checked+span{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.chips input:focus-visible+span{outline:3px solid var(--lime);outline-offset:2px}
+#reto-form textarea,#reto-form .fld input{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+#reto-form textarea:focus,#reto-form .fld input:focus{border-color:var(--ink);outline:0}
+.r-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.fld{display:grid;gap:4px;font-size:14px;font-weight:700}
+.fld i{font-weight:400;color:var(--mute)}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--mute);margin-top:16px}
+.consent input{width:20px;height:20px;flex:none;margin-top:1px;accent-color:var(--ink)}
+.r-send{margin-top:16px;border:0;cursor:pointer;font:inherit;font-weight:900;width:100%;justify-content:center;font-size:17px}
+.r-send[disabled]{opacity:.6;cursor:wait}
+.r-err{color:#b3261e;font-weight:700;font-size:15px;margin-top:12px}
+.r-ok{text-align:center;padding:20px 0 6px}
+.r-tick{width:64px;height:64px;border-radius:50%;background:var(--lime);color:var(--deep);display:grid;place-items:center;font-size:32px;font-weight:900;margin:0 auto 14px}
+.r-ok h3{font-size:26px;margin-bottom:8px}
+.r-ok p{color:var(--mute);max-width:46ch;margin:0 auto 20px}
+.r-ok .btn{cursor:pointer;font:inherit;font-weight:700;border:0}
+</style>
+<footer class="sitefoot" id="contacto"><div class="sf-in">
+  <div class="sf-main">
+    <div>
+      <h2>Frente a grandes retos, grandes soluciones. <span class="sf-lime">Detecta, soluciona, comunica.</span></h2>
+      <p>Partimos de cómo trabaja tu equipo para diseñar herramientas a medida que se notan en el día a día y en los resultados.</p>
+      <p class="sf-note">Explícanos cuál es tu principal reto (que no problema) y nuestro equipo te contestará con un prototipo de solución en pocas horas, sin compromiso.</p>
+      <a class="btn lime sf-cta" href="#reto" data-open-reto>Explícanos tu reto</a>
+    </div>
+    <div class="sf-contact">
+      <img src="/img/rc_white.png" alt="RUBIOCLOTET AI Solutions" width="900" height="263">
+      <a href="mailto:digital@rubioclotet.com">digital@rubioclotet.com</a>
+      <a href="tel:+34620420917">+34 620 420 917</a>
+      <span>Plaça Enric González i Tornés, 1 · 08500 Vic</span>
+    </div>
   </div>
-  <div class="contact">
-    <img src="img/rc_white.png" alt="RUBIOCLOTET AI Solutions" style="height:64px;width:auto;margin-bottom:10px">
-    <a href="mailto:digital@rubioclotet.com">digital@rubioclotet.com</a>
-    <a href="tel:+34620420917">+34 620 420 917</a>
-    <span>Plaça Enric González i Tornés, 1 · 08500 Vic</span>
+  <div class="sf-partner">
+    <img src="/img/timbal_white.png" alt="Timbal AI" width="461" height="103">
+    <div><b>Partners estratégicos de Timbal AI</b><span>Nuestras soluciones tienen el respaldo tecnológico, legal y de calidad de la plataforma de IA para empresas de Timbal.</span></div>
   </div>
-</div></section>
-
+</div></footer>
 <dialog class="rdlg" id="reto-dlg" aria-labelledby="reto-title">
  <div class="r-in">
   <div class="r-head">
    <div><p class="kick">Menos de 1 minuto</p><h2 id="reto-title">Explícanos tu reto</h2></div>
-   <button type="button" class="q-x" data-close-reto aria-label="Cerrar">×</button>
+   <button type="button" class="r-x" data-close-reto aria-label="Cerrar">×</button>
   </div>
   <form name="reto" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" id="reto-form">
    <input type="hidden" name="form-name" value="reto">
@@ -444,13 +454,43 @@ a.li.li-new.lk:hover{background:color-mix(in srgb,var(--lime) 28%,transparent)}
   </div>
  </div>
 </dialog>
-<footer class="band" style="padding-top:0"><div class="in">
-  <div class="seal">
-    <img src="img/timbal_white.png" alt="Timbal AI" width="461" height="103">
-    <div><b>Partners estratégicos de Timbal AI</b><span>Nuestras soluciones tienen el respaldo tecnológico, legal y de calidad de la plataforma de IA para empresas de Timbal.</span></div>
-  </div>
-  <span>RUBIOCLOTET · AI Solutions · 2026</span>
-</div></footer>
+<script>
+{
+  const rd=document.getElementById('reto-dlg');
+  if(rd){
+    const f=document.getElementById('reto-form'),ok=document.getElementById('r-ok'),err=document.getElementById('r-err'),send=document.getElementById('r-send');
+    const closeMenu=()=>{const mn=document.getElementById('mnav'),bg=document.getElementById('burger');if(mn){mn.hidden=true;}if(bg){bg.setAttribute('aria-expanded','false');}};
+    const openR=e=>{if(e)e.preventDefault();closeMenu();rd.showModal();};
+    document.querySelectorAll('[data-open-reto]').forEach(b=>b.addEventListener('click',openR));
+    rd.querySelectorAll('[data-close-reto]').forEach(b=>b.addEventListener('click',()=>rd.close()));
+    rd.addEventListener('click',e=>{if(e.target===rd)rd.close();});
+    if(location.hash==='#reto')rd.showModal();
+    f.querySelectorAll('.chips input[type=radio]').forEach(r=>r.addEventListener('change',()=>{
+      const grp=f.querySelectorAll('input[name="'+r.name+'"]');
+      grp.forEach(x=>{if(x.dataset.otro){const box=document.getElementById(x.dataset.otro);box.hidden=!x.checked;box.required=x.checked;if(x.checked)box.focus();}});
+    }));
+    f.addEventListener('reset',()=>f.querySelectorAll('.otro').forEach(b=>{b.hidden=true;b.required=false;}));
+    f.addEventListener('submit',async e=>{
+      e.preventDefault();err.hidden=true;
+      const d=new FormData(f);
+      for(const [k,id] of [['Departamento','dep-otro'],['Necesidad','nec-otro']]){if(d.get(k)==='Otro'){const t=document.getElementById(id).value.trim();d.set(k,t?'Otro: '+t:'Otro');}}
+      document.getElementById('r-subject').value='Nuevo reto · '+(d.get('Empresa')||'')+' · '+(d.get('Departamento')||'')+' · '+(d.get('Necesidad')||'');
+      d.set('subject',document.getElementById('r-subject').value);
+      send.disabled=true;send.textContent='Enviando…';
+      try{
+        const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(d).toString()});
+        if(!r.ok)throw new Error(r.status);
+        const n=(d.get('Nombre')||'').trim().split(' ')[0];
+        document.getElementById('r-ok-t').textContent=n?'¡Recibido, '+n+'!':'¡Recibido!';
+        f.hidden=true;ok.hidden=false;f.reset();
+      }catch(x){err.hidden=false;}
+      send.disabled=false;send.textContent='Enviar mi reto';
+    });
+    rd.addEventListener('close',()=>{if(!ok.hidden){ok.hidden=true;f.hidden=false;}});
+  }
+}
+</script>
+<!-- SITE-FOOTER:END -->
 
 <script>
 {
