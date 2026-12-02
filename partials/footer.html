@@ -18,40 +18,51 @@
 .sf-partner b{display:block;color:#fff;font-size:16px}
 .sf-partner span{font-size:15px;color:#a8a8a8}
 @media(max-width:860px){.sf-main{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:560px){.sf-partner{flex-direction:column;align-items:flex-start}.r-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.sf-partner{flex-direction:column;align-items:flex-start}}
 /* ===== Reto form ===== */
-dialog.rdlg{width:min(720px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border:0;border-radius:16px;padding:0;background:var(--bg);color:var(--ink);box-shadow:0 40px 80px -20px rgba(0,0,0,.5)}
-dialog.rdlg::backdrop{background:rgba(10,10,10,.6);backdrop-filter:blur(3px)}
-.r-in{padding:clamp(18px,3vw,32px)}
-.r-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:10px}
-.r-head h2{font-size:clamp(26px,3vw,34px)}
-.r-head .kick{margin-bottom:4px}
-.r-x{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);background:none;color:var(--ink);font-size:22px;line-height:1;cursor:pointer}
-#reto-form fieldset{border:0;margin:0;padding:20px 0 0}
-#reto-form legend{font-weight:900;font-size:17px;display:flex;align-items:center;gap:10px;margin-bottom:10px;padding:0}
-#reto-form legend span{width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);display:inline-grid;place-items:center;font-size:14px;flex:none}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-#reto-form .otro{margin-top:10px;width:100%;font:inherit;font-size:16px;padding:11px 12px;border:2px solid var(--ink);border-radius:8px;background:var(--bg);color:var(--ink)}
+dialog.rdlg{width:min(760px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border:0;border-radius:20px;padding:0;background:var(--bg);color:var(--ink);box-shadow:0 40px 90px -20px rgba(0,0,0,.55);overflow:auto;overscroll-behavior:contain}
+dialog.rdlg::backdrop{background:rgba(8,12,8,.62);backdrop-filter:blur(4px)}
+.r-head{position:sticky;top:0;z-index:2;background:var(--deep);color:#fff;padding:clamp(22px,3.4vw,34px) clamp(20px,4vw,44px) clamp(20px,3vw,28px);display:flex;justify-content:space-between;align-items:flex-start;gap:20px}
+.r-head .r-kick{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--lime);margin:0 0 8px}
+.r-head h2{font-size:clamp(28px,3.4vw,38px);line-height:1.05;margin:0;color:#fff}
+.r-head .r-sub{margin:10px 0 0;font-size:16px;line-height:1.45;color:rgba(255,255,255,.72);max-width:44ch}
+.r-x{flex:none;width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(255,255,255,.45);background:none;color:#fff;font-size:22px;line-height:1;cursor:pointer;transition:background .15s,border-color .15s}
+.r-x:hover{background:rgba(255,255,255,.12);border-color:#fff}
+.r-in{padding:6px clamp(20px,4vw,44px) clamp(24px,3.4vw,36px)}
+#reto-form fieldset{border:0;margin:0;padding:26px 0;min-width:0}
+#reto-form fieldset+fieldset{border-top:1px solid var(--line)}
+#reto-form legend{float:left;width:100%;padding:0;margin:0 0 16px;display:flex;align-items:flex-start;gap:12px}
+#reto-form legend+*{clear:both}
+#reto-form legend .r-n{flex:none;width:28px;height:28px;border-radius:50%;background:var(--lime);color:var(--deep);display:grid;place-items:center;font-size:14px;font-weight:900;margin-top:-2px}
+#reto-form legend b{display:block;font-size:18px;font-weight:900;line-height:1.3}
+#reto-form legend small{display:block;font-size:14px;font-weight:400;color:var(--mute);margin-top:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;clear:both}
 .chips label{cursor:pointer}
 .chips input{position:absolute;opacity:0;width:1px;height:1px}
-.chips span{display:inline-block;border:2px solid var(--line);border-radius:999px;padding:8px 14px;font-size:15px;font-weight:700;min-height:40px}
-.chips input:checked+span{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.chips span{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line);border-radius:999px;padding:9px 16px;font-size:15px;font-weight:600;line-height:1.2;transition:border-color .15s,background .15s,color .15s}
+.chips label:hover span{border-color:var(--ink)}
+.chips input:checked+span{background:var(--deep);border-color:var(--deep);color:#fff}
+.chips input:checked+span::before{content:"✓";color:var(--lime);font-weight:900}
 .chips input:focus-visible+span{outline:3px solid var(--lime);outline-offset:2px}
-#reto-form textarea,#reto-form .fld input{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
-#reto-form textarea:focus,#reto-form .fld input:focus{border-color:var(--ink);outline:0}
-.r-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.fld{display:grid;gap:4px;font-size:14px;font-weight:700}
+#reto-form .otro,#reto-form textarea,#reto-form .fld input{width:100%;font:inherit;font-size:16px;line-height:1.45;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);transition:border-color .15s,box-shadow .15s,background .15s}
+#reto-form .otro{margin-top:12px}
+#reto-form textarea{resize:vertical;min-height:104px}
+#reto-form .otro:focus,#reto-form textarea:focus,#reto-form .fld input:focus{outline:0;border-color:var(--ink);background:var(--bg);box-shadow:0 0 0 4px color-mix(in srgb,var(--lime) 55%,transparent)}
+.r-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 16px;clear:both}
+.fld{display:grid;gap:7px;font-size:14px;font-weight:700}
 .fld i{font-weight:400;color:var(--mute)}
-.consent{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--mute);margin-top:16px}
-.consent input{width:20px;height:20px;flex:none;margin-top:1px;accent-color:var(--ink)}
-.r-send{margin-top:16px;border:0;cursor:pointer;font:inherit;font-weight:900;width:100%;justify-content:center;font-size:17px}
+.r-foot{border-top:1px solid var(--line);padding-top:22px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.45;color:var(--mute);max-width:40ch;cursor:pointer}
+.consent input{width:20px;height:20px;flex:none;margin-top:1px;accent-color:var(--deep)}
+.r-send{flex:none;border:0;cursor:pointer;font:inherit;font-weight:900;font-size:17px;padding:15px 30px}
 .r-send[disabled]{opacity:.6;cursor:wait}
-.r-err{color:#b3261e;font-weight:700;font-size:15px;margin-top:12px}
-.r-ok{text-align:center;padding:20px 0 6px}
-.r-tick{width:64px;height:64px;border-radius:50%;background:var(--lime);color:var(--deep);display:grid;place-items:center;font-size:32px;font-weight:900;margin:0 auto 14px}
+.r-err{color:#b3261e;font-weight:700;font-size:15px;margin:14px 0 0}
+.r-ok{text-align:center;padding:30px 0 10px}
+.r-tick{width:64px;height:64px;border-radius:50%;background:var(--lime);color:var(--deep);display:grid;place-items:center;font-size:32px;font-weight:900;margin:0 auto 16px}
 .r-ok h3{font-size:26px;margin-bottom:8px}
-.r-ok p{color:var(--mute);max-width:46ch;margin:0 auto 20px}
+.r-ok p{color:var(--mute);max-width:46ch;margin:0 auto 22px}
 .r-ok .btn{cursor:pointer;font:inherit;font-weight:700;border:0}
+@media(max-width:560px){.r-grid{grid-template-columns:minmax(0,1fr)}.r-foot{flex-direction:column;align-items:stretch}.r-send{width:100%;justify-content:center}.r-head .r-sub{font-size:15px}}
 </style>
 <footer class="sitefoot" id="contacto"><div class="sf-in">
   <div class="sf-main">
@@ -74,16 +85,16 @@ dialog.rdlg::backdrop{background:rgba(10,10,10,.6);backdrop-filter:blur(3px)}
   </div>
 </div></footer>
 <dialog class="rdlg" id="reto-dlg" aria-labelledby="reto-title">
- <div class="r-in">
   <div class="r-head">
-   <div><p class="kick">Menos de 1 minuto</p><h2 id="reto-title">Explícanos tu reto</h2></div>
+   <div><p class="r-kick">Menos de 1 minuto</p><h2 id="reto-title">Explícanos tu reto</h2><p class="r-sub">Te contestaremos con un prototipo de solución en pocas horas, sin compromiso.</p></div>
    <button type="button" class="r-x" data-close-reto aria-label="Cerrar">×</button>
   </div>
+ <div class="r-in">
   <form name="reto" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" id="reto-form">
    <input type="hidden" name="form-name" value="reto">
    <input type="hidden" name="subject" id="r-subject" value="Nuevo reto · RUBIOCLOTET AI Solutions">
    <p hidden><label>No rellenar: <input name="bot-field"></label></p>
-   <fieldset><legend><span>1</span>¿En qué área está el reto?</legend>
+   <fieldset><legend><span class="r-n">1</span><span><b>¿En qué área está el reto?</b><small>Elige la que más se acerque.</small></span></legend>
     <div class="chips">
      <label><input type="radio" name="Departamento" value="Dirección" required><span>Dirección</span></label>
      <label><input type="radio" name="Departamento" value="Comercial y ventas"><span>Comercial y ventas</span></label>
@@ -96,7 +107,7 @@ dialog.rdlg::backdrop{background:rgba(10,10,10,.6);backdrop-filter:blur(3px)}
     </div>
     <input class="otro" id="dep-otro" type="text" maxlength="80" placeholder="¿Qué área? Escríbela aquí" aria-label="Otra área" hidden>
    </fieldset>
-   <fieldset><legend><span>2</span>¿Qué necesitáis conseguir?</legend>
+   <fieldset><legend><span class="r-n">2</span><span><b>¿Qué necesitáis conseguir?</b><small>El objetivo principal.</small></span></legend>
     <div class="chips">
      <label><input type="radio" name="Necesidad" value="Ahorrar tiempo en tareas repetitivas" required><span>Ahorrar tiempo en tareas repetitivas</span></label>
      <label><input type="radio" name="Necesidad" value="Tener datos para decidir"><span>Tener datos para decidir</span></label>
@@ -108,10 +119,10 @@ dialog.rdlg::backdrop{background:rgba(10,10,10,.6);backdrop-filter:blur(3px)}
     </div>
     <input class="otro" id="nec-otro" type="text" maxlength="120" placeholder="¿Qué necesitáis? Escríbelo aquí" aria-label="Otra necesidad" hidden>
    </fieldset>
-   <fieldset><legend><span>3</span>Tu reto, en una o dos frases</legend>
+   <fieldset><legend><span class="r-n">3</span><span><b>Tu reto, en una o dos frases</b><small>Cuanto más concreto, mejor será el prototipo.</small></span></legend>
     <textarea name="Reto" id="r-reto" rows="3" maxlength="600" required placeholder="Ej.: Queremos saber qué clientes vienen a nuestras ferias y qué les interesa, sin depender de hojas de cálculo."></textarea>
    </fieldset>
-   <fieldset><legend><span>4</span>¿A quién respondemos?</legend>
+   <fieldset><legend><span class="r-n">4</span><span><b>¿A quién respondemos?</b></span></legend>
     <div class="r-grid">
      <label class="fld">Nombre<input name="Nombre" id="r-nombre" autocomplete="name" required></label>
      <label class="fld">Empresa<input name="Empresa" id="r-empresa" autocomplete="organization" required></label>
@@ -119,9 +130,11 @@ dialog.rdlg::backdrop{background:rgba(10,10,10,.6);backdrop-filter:blur(3px)}
      <label class="fld"><span>Teléfono <i>(opcional)</i></span><input type="tel" name="Telefono" autocomplete="tel"></label>
     </div>
    </fieldset>
-   <label class="consent"><input type="checkbox" name="Consentimiento" value="Acepta" required><span>Acepto que RUBIOCLOTET use estos datos solo para responder a mi solicitud.</span></label>
+   <div class="r-foot">
+    <label class="consent"><input type="checkbox" name="Consentimiento" value="Acepta" required><span>Acepto que RUBIOCLOTET use estos datos solo para responder a mi solicitud.</span></label>
+    <button type="submit" class="btn lime r-send" id="r-send">Enviar mi reto →</button>
+   </div>
    <p class="r-err" id="r-err" role="alert" hidden>No hemos podido enviar tu reto. Inténtalo de nuevo o escríbenos a digital@rubioclotet.com.</p>
-   <button type="submit" class="btn lime r-send" id="r-send">Enviar mi reto</button>
   </form>
   <div class="r-ok" id="r-ok" hidden role="status">
    <p class="r-tick">✓</p>
@@ -161,7 +174,7 @@ dialog.rdlg::backdrop{background:rgba(10,10,10,.6);backdrop-filter:blur(3px)}
         document.getElementById('r-ok-t').textContent=n?'¡Recibido, '+n+'!':'¡Recibido!';
         f.hidden=true;ok.hidden=false;f.reset();
       }catch(x){err.hidden=false;}
-      send.disabled=false;send.textContent='Enviar mi reto';
+      send.disabled=false;send.textContent='Enviar mi reto →';
     });
     rd.addEventListener('close',()=>{if(!ok.hidden){ok.hidden=true;f.hidden=false;}});
   }
