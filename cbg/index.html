@@ -385,8 +385,8 @@ dialog.qdlg::backdrop{background:rgba(4,19,10,.6);backdrop-filter:blur(3px)}
     <p class="n">2 · Licencia Always-On</p>
     <h3>La plataforma, todo el año</h3>
     <div class="seg" role="group" aria-label="Modalidad de pago"><button type="button" id="pl-a" aria-pressed="true">Anual</button><button type="button" id="pl-m" aria-pressed="false">Mensual</button></div>
-    <p class="price"><span id="lic-p">390 €</span><small> /mes + IVA</small></p>
-    <p class="save" id="lic-note">4.680 € al año, pago al firmar · ahorras 1.200 €</p>
+    <p class="price"><span id="lic-p">199 €</span><small> /mes + IVA</small></p>
+    <p class="save" id="lic-note">2.388 € al año, pago al firmar · ahorras 1.200 €</p>
     <ul>
      <li>Dirección crea y configura eventos ilimitados</li>
      <li>Seguimiento de todos los eventos, día a día</li>
@@ -426,7 +426,7 @@ dialog.qdlg::backdrop{background:rgba(4,19,10,.6);backdrop-filter:blur(3px)}
 
   <div class="year" aria-label="Estimación del primer año">
    <div><span>Onboarding</span><b>5.990 €</b></div>
-   <div><span id="y-lic-l">Licencia anual</span><b id="y-lic">4.680 €</b></div>
+   <div><span id="y-lic-l">Licencia anual</span><b id="y-lic">2.388 €</b></div>
    <div><span id="y-ev-l">2 eventos</span><b id="y-ev">0 €</b></div>
    <div><span>Total primer año + IVA</span><b id="y-tot">0 €</b></div>
   </div>
@@ -649,7 +649,7 @@ dialog.rdlg::backdrop{background:rgba(8,12,8,.62);backdrop-filter:blur(4px)}
   const dq=document.getElementById('quote');
   if(dq){
     const eur=n=>new Intl.NumberFormat('es-ES',{useGrouping:'always',maximumFractionDigits:n%1?2:0,minimumFractionDigits:n%1?2:0}).format(n)+' €';
-    const P={base:190,com:[5,49,29],cli:[10,6,3.5],licA:390,licM:490};
+    const P={base:190,com:[5,49,29],cli:[10,6,3.5],licA:199,licM:299};
     const cost=(c,k)=>{const cm=Math.min(c,P.com[0])*P.com[1]+Math.max(0,c-P.com[0])*P.com[2];const cl=Math.min(k,P.cli[0])*P.cli[1]+Math.max(0,k-P.cli[0])*P.cli[2];return{cm,cl,t:P.base+cm+cl};};
     let annual=true;
     const $=id=>document.getElementById(id);
@@ -672,7 +672,7 @@ dialog.rdlg::backdrop{background:rgba(8,12,8,.62);backdrop-filter:blur(4px)}
     };
     const setPlan=a=>{annual=a;$('pl-a').setAttribute('aria-pressed',a);$('pl-m').setAttribute('aria-pressed',!a);
       $('lic-p').textContent=eur(a?P.licA:P.licM);
-      $('lic-note').textContent=a?'4.680 € al año, pago al firmar · ahorras 1.200 €':'Sin permanencia · baja cuando quieras';
+      $('lic-note').textContent=a?'2.388 € al año, pago al firmar · ahorras 1.200 €':'Sin permanencia · baja cuando quieras';
       $('lic-when').textContent=a?'Se factura al firmar':'Se factura cada mes';draw();};
     $('pl-a').addEventListener('click',()=>setPlan(true));$('pl-m').addEventListener('click',()=>setPlan(false));
     ['r-com','r-cli','r-ev'].forEach(id=>$(id).addEventListener('input',draw));
